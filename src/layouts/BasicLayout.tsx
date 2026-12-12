@@ -49,8 +49,7 @@ import {
   toggleSider,
   toggleThemeMode,
 } from '@/store/slices/appSlice'
-import { getRouteTitle, menuItems, routeMeta } from '@/router/routes'
-import { getToolGroupByPath } from '@/tools/registry'
+import { getGroupKeyByPath, getRouteTitle, menuItems, routeMeta } from '@/router/routes'
 import { generateActivities, randomPick } from '@/utils/random'
 import './index.css'
 
@@ -66,12 +65,10 @@ export default function BasicLayout() {
   const [isMobile, setIsMobile] = useState(
     () => window.innerWidth <= 991,
   )
-  const initialMenuKeys = location.pathname.startsWith('/json/')
-    ? ['json-tools']
-    : getToolGroupByPath(location.pathname)
-      ? [getToolGroupByPath(location.pathname)!.key]
-      : []
-  const [openMenuKeys, setOpenMenuKeys] = useState<string[]>(initialMenuKeys)
+  const initialGroupKey = getGroupKeyByPath(location.pathname)
+  const [openMenuKeys, setOpenMenuKeys] = useState<string[]>(
+    initialGroupKey ? [initialGroupKey] : [],
+  )
 
   const {
     siderCollapsed,
@@ -114,9 +111,7 @@ export default function BasicLayout() {
   }, [])
 
   useEffect(() => {
-    const requiredKey = location.pathname.startsWith('/json/')
-      ? 'json-tools'
-      : getToolGroupByPath(location.pathname)?.key
+    const requiredKey = getGroupKeyByPath(location.pathname)
     if (requiredKey) {
       setOpenMenuKeys((keys) =>
         keys.includes(requiredKey) ? keys : [...keys, requiredKey],
@@ -181,11 +176,6 @@ export default function BasicLayout() {
               if (broken) dispatch(setSettingsOpen(false))
             }}
           >
-            <div className="app-logo">
-              <span className="app-logo-text">
-                {siderCollapsed ? 'RS' : 'React Static'}
-              </span>
-            </div>
             {siderMenu}
             {!siderCollapsed && (
               <div className="sider-footer">v1.0.0 · static template</div>
@@ -341,11 +331,7 @@ export default function BasicLayout() {
 
         <Drawer
           className="mobile-sider-drawer"
-          title={
-            <div className="app-logo" style={{ border: 'none', padding: 0, height: 'auto' }}>
-              <span className="app-logo-text">React Static</span>
-            </div>
-          }
+          title="导航菜单"
           placement="left"
           open={mobileSiderOpen}
           onClose={() => setMobileSiderOpen(false)}

@@ -1,6 +1,7 @@
 import { lazy, type ReactNode } from 'react'
 import {
   ApartmentOutlined,
+  AppstoreOutlined,
   BookOutlined,
   CodeOutlined,
   DashboardOutlined,
@@ -9,6 +10,7 @@ import {
   InfoCircleOutlined,
   LinkOutlined,
   ReadOutlined,
+  SettingOutlined,
   SwapOutlined,
   TableOutlined,
   ToolOutlined,
@@ -49,39 +51,44 @@ const icons: Record<string, ReactNode> = {
   '/about': <InfoCircleOutlined />,
 }
 
-const groups = [
-  '概览',
-  '内容管理',
-  '工具示例',
-  'JSON 工具',
-  ...toolGroups.map((group) => group.name),
-  '系统',
+/**
+ * 一级菜单配置。每一项都是可折叠展开的 submenu（与 JSON 工具形态一致），
+ * 不再是纯文字的 group。key 同时用于进入页面时自动展开对应分组。
+ */
+const groupConfigs: { name: string; key: string; icon: ReactNode }[] = [
+  { name: '概览', key: 'overview', icon: <DashboardOutlined /> },
+  { name: '内容管理', key: 'content', icon: <BookOutlined /> },
+  { name: '工具示例', key: 'components', icon: <AppstoreOutlined /> },
+  { name: 'JSON 工具', key: 'json-tools', icon: <ToolOutlined /> },
+  ...toolGroups.map((group) => ({
+    name: group.name,
+    key: group.key,
+    icon: group.icon,
+  })),
+  { name: '系统', key: 'system', icon: <SettingOutlined /> },
 ]
 
-const submenuKeys = new Set(['json-tools', ...toolGroups.map((group) => group.key)])
+export const menuItems: MenuProps['items'] = groupConfigs.map((group) => ({
+  key: group.key,
+  icon: group.icon,
+  label: group.name,
+  children: routeMeta
+      .filter((route) => route.group === group.name && !route.hideInMenu)
+      .map((route) => ({
+        key: route.path,
+        icon: icons[route.path] ?? <ReadOutlined />,
+        label: route.title,
+      })),
+}))
 
-export const menuItems: MenuProps['items'] = groups.map((group) => {
-  const children = routeMeta
-    .filter((route) => route.group === group && !route.hideInMenu)
-    .map((route) => ({
-      key: route.path,
-      icon: icons[route.path] ?? <ReadOutlined />,
-      label: route.title,
-    }))
+export const submenuRootKeys = groupConfigs.map((group) => group.key)
 
-  if (group === 'JSON 工具') {
-    return { key: 'json-tools', icon: <ToolOutlined />, label: group, children }
-  }
-
-  const toolGroup = toolGroups.find((item) => item.name === group)
-  if (toolGroup) {
-    return { key: toolGroup.key, icon: toolGroup.icon, label: group, children }
-  }
-
-  return { type: 'group' as const, label: group, children }
-})
-
-export const submenuRootKeys = [...submenuKeys]
+/** 根据当前路径找到所属一级分组 key；文章详情归入「内容管理」 */
+export function getGroupKeyByPath(pathname: string): string | undefined {
+  const path = pathname.startsWith('/blog/') ? '/blog' : pathname
+  const groupName = routeMeta.find((route) => route.path === path)?.group
+  return groupConfigs.find((group) => group.name === groupName)?.key
+}
 
 export function getRouteTitle(pathname: string): string {
   if (pathname.startsWith('/blog/')) return '文章详情'
