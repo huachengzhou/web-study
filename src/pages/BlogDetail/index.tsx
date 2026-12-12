@@ -1,5 +1,10 @@
 import { Button, Card, Divider, Result, Space, Tag, Typography } from 'antd'
-import { ArrowLeftOutlined, CalendarOutlined, ClockCircleOutlined } from '@ant-design/icons'
+import {
+  ArrowLeftOutlined,
+  CalendarOutlined,
+  ClockCircleOutlined,
+  FolderOutlined,
+} from '@ant-design/icons'
 import { useNavigate, useParams } from 'react-router-dom'
 import { MarkdownRenderer } from '@/components/MarkdownRenderer'
 import { getAdjacentPosts, getPost } from '@/utils/posts'
@@ -41,6 +46,9 @@ export default function BlogDetail() {
           {post.title}
         </Title>
         <Space size="large" wrap style={{ marginBottom: 8 }}>
+          <Tag icon={<FolderOutlined />} color="geekblue">
+            {post.category}
+          </Tag>
           <Text type="secondary">
             <CalendarOutlined /> {post.date}
           </Text>

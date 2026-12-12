@@ -19,6 +19,7 @@ export interface UserRecord {
 export interface BlogPost {
   slug: string
   title: string
+  category: string
   date: string
   tags: string[]
   summary: string
