@@ -9,6 +9,7 @@ const structure = [
   '```text',
   'react-static-template/',
   '├── .github/workflows/   # 部署与 CI',
+  '├── example/  # 学习例子',
   '├── src/',
   '│   ├── components/      # 通用组件（MarkdownRenderer）',
   '│   ├── layouts/         # 后台整体布局',
@@ -31,6 +32,14 @@ const commands = [
   'npm run preview   # 本地预览打包结果',
   '```',
 ].join('\n')
+
+
+const others = [
+  '```bash',
+  ' blog链接地址 "https://huachengzhou.github.io/blog/"',
+  '```',
+].join('\n')
+
 
 export default function About() {
   const build = useMemo(
@@ -90,11 +99,13 @@ export default function About() {
       </Row>
 
       <Row gutter={[16, 16]} style={{ marginTop: 16 }}>
+
         <Col xs={24} lg={12}>
           <Card title="目录结构" size="small">
             <MarkdownRenderer content={structure} />
           </Card>
         </Col>
+
         <Col xs={24} lg={12}>
           <Card title="本地运行" size="small">
             <MarkdownRenderer content={commands} />
@@ -103,6 +114,12 @@ export default function About() {
               <Descriptions.Item label="数据快照日期">{build.date}</Descriptions.Item>
               <Descriptions.Item label="数据来源">浏览器运行时随机生成</Descriptions.Item>
             </Descriptions>
+          </Card>
+        </Col>
+
+        <Col xs={24} lg={12}>
+          <Card title="其它" size="small">
+            <MarkdownRenderer content={others} />
           </Card>
         </Col>
       </Row>
