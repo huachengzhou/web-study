@@ -1,0 +1,173 @@
+/* Keep physical PX units: Taro otherwise scales these as design pixels. */
+/* prettier-ignore */
+.statement-suggestion {
+  display: flex;
+  align-items: center;
+  gap: 12PX;
+  margin: 0 16PX 12PX;
+  padding: 12PX 16PX;
+  border: 1PX solid var(--border-color);
+  border-radius: 12PX;
+  background: #fff;
+  color: var(--text-color);
+  font-size: 16PX;
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+  &__title {
+    line-height: 1.5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  &__hint {
+    margin-top: 6PX;
+    color: var(--secondary-text);
+    font-size: 14PX;
+  }
+  &__dismiss {
+    padding: 8PX 0;
+    font-size: 14PX;
+    color: var(--secondary-text);
+    flex-shrink: 0;
+  }
+}
+/* prettier-ignore */
+.quick-statement {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1100;
+  &__mask {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.45);
+  }
+  &__panel {
+    position: absolute;
+    left: 16PX;
+    right: 16PX;
+    top: 8%;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 20PX 16PX;
+    border-radius: 16PX;
+    background: #fff;
+    color: var(--text-color);
+    box-sizing: border-box;
+  }
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  &__title {
+    font-size: 20PX;
+    font-weight: 600;
+  }
+  &__close {
+    padding: 8PX;
+    font-size: 14PX;
+    color: var(--secondary-text);
+  }
+  &__subtitle {
+    margin: 8PX 0 12PX;
+    color: var(--secondary-text);
+    font-size: 14PX;
+  }
+  &__amount {
+    border-radius: 12PX;
+    padding: 14PX;
+    margin-bottom: 8PX;
+    background: var(--background-color);
+    &--editable:active {
+      opacity: 0.8;
+    }
+  }
+  &__amount-label {
+    font-size: 14PX;
+    color: var(--secondary-text);
+  }
+  &__amount-value {
+    margin-top: 8PX;
+    font-size: 30PX;
+    font-weight: 600;
+    word-break: break-all;
+    color: var(--primary-color);
+  }
+  &__expression {
+    margin-top: 6PX;
+    font-size: 14PX;
+    color: var(--secondary-text);
+  }
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12PX;
+    padding: 14PX 0;
+    border-bottom: 1PX solid var(--border-color);
+    font-size: 14PX;
+    > view:first-child {
+      flex-shrink: 0;
+    }
+    picker {
+      flex: 1;
+      min-width: 0;
+      text-align: right;
+      word-break: break-all;
+    }
+  }
+  &__notes {
+    padding-top: 14PX;
+    font-size: 14PX;
+    textarea {
+      width: 100%;
+      height: 56PX;
+      margin-top: 10PX;
+    }
+  }
+  &__error {
+    margin-top: 12PX;
+    font-size: 14PX;
+    color: #c43b3b;
+  }
+  &__actions {
+    display: flex;
+    margin-top: 16PX;
+    button {
+      flex: 1;
+      margin: 0 6PX;
+    }
+  }
+}
+/* prettier-ignore */
+.quick-statement__select { flex: 1; text-align: right; font-size: 16PX; padding: 4PX 0; line-height: 1.5; }
+/* prettier-ignore */
+.quick-options {
+ &__back { padding: 10PX 0; font-size: 14PX; color: var(--primary-color); }
+ &__title { font-size: 20PX; font-weight: 600; margin: 4PX 0 14PX; }
+ &__tabs { display: flex; gap: 10PX; margin-bottom: 14PX; > view { flex: 1; padding: 10PX; text-align: center; background: var(--background-color); border-radius: 10PX; font-size: 16PX; } .is-active { background: #eaf5ee; color: #287454; font-weight: 600; } }
+ &__search { display: flex; gap: 10PX; align-items: center; background: var(--background-color); padding: 12PX; border-radius: 10PX; font-size: 14PX; input { flex: 1; min-width: 0; font-size: 16PX; } > view { color: var(--primary-color); } }
+ &__list { height: 40vh; margin-top: 12PX; }
+ &__heading { font-size: 14PX; color: var(--secondary-text); padding: 14PX 0 10PX; }
+ &__grid { display: flex; flex-wrap: wrap; gap: 8PX; padding-bottom: 4PX; }
+ &__choice { box-sizing: border-box; min-height: 44PX; padding: 12PX 10PX; border: 1PX solid var(--border-color); border-radius: 10PX; font-size: 16PX; line-height: 1.4; max-width: 100%; word-break: break-all; background: #fff; &.is-selected { border-color: #287454; color: #287454; background: #eaf5ee; } }
+ &__empty { padding: 30PX 4PX; text-align: center; font-size: 14PX; line-height: 1.6; color: var(--secondary-text); }
+}
+/* prettier-ignore */
+.quick-statement__discard { position: absolute; inset: 0; z-index: 2; background: #fff; border-radius: inherit; padding: 24PX; display: flex; flex-direction: column; justify-content: center; }
+/* prettier-ignore */
+.quick-statement__panel--bottom { left: 0; right: 0; top: auto; bottom: 0; max-height: 90vh; border-radius: 20PX 20PX 0 0; padding-bottom: calc(20PX + env(safe-area-inset-bottom)); animation: quick-statement-rise .2s ease-out; }
+/* prettier-ignore */
+@keyframes quick-statement-rise { from { transform: translateY(100%); } to { transform: translateY(0); } }
+/* prettier-ignore */
+.quick-statement__frequent { display: flex; align-items: center; flex-wrap: wrap; gap: 8PX; margin: 0 0 14PX; color: var(--secondary-text); font-size: 13PX; }
+/* prettier-ignore */
+.quick-statement__chip { padding: 8PX 12PX; background: #f4f6f4; border-radius: 10PX; color: var(--text-color); &.is-selected { color: #287454; background: #edf6f0; } }
