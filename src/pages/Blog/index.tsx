@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { Button, Card, Col, Empty, Input, Row, Select, Space, Tag, Typography } from 'antd'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Button, Card, Col, Empty, Input, Row, Select, Space, Spin, Tag, Typography } from 'antd'
 import { ArrowRightOutlined, FireOutlined, FolderOutlined } from '@ant-design/icons'
 import { useNavigate } from 'react-router-dom'
 import { getAllCategories, getAllPosts } from '@/utils/posts'
@@ -7,6 +7,11 @@ import { randomPick } from '@/utils/random'
 import './index.css'
 
 const { Title, Text, Paragraph } = Typography
+
+// 首屏只渲染这一批，其余在滚动到底部时逐批加载
+const PAGE_SIZE = 4
+// 每批之间的间隔，制造“慢慢加载”的过渡感；设为 0 可关闭
+const BATCH_DELAY = 400
 
 export default function Blog() {
   const navigate = useNavigate()
@@ -16,16 +21,66 @@ export default function Blog() {
   const [keyword, setKeyword] = useState('')
   const [category, setCategory] = useState('全部')
 
-  const filtered = posts.filter((post) => {
-    const matchCategory = category === '全部' || post.category === category
-    const matchKeyword =
-      !keyword ||
-      post.title.toLowerCase().includes(keyword.toLowerCase()) ||
-      post.summary.toLowerCase().includes(keyword.toLowerCase()) ||
-      post.category.toLowerCase().includes(keyword.toLowerCase()) ||
-      post.tags.some((tag) => tag.toLowerCase().includes(keyword.toLowerCase()))
-    return matchCategory && matchKeyword
-  })
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+  const [loadingMore, setLoadingMore] = useState(false)
+  const sentinelRef = useRef<HTMLDivElement>(null)
+  const timerRef = useRef<number | undefined>(undefined)
+
+  const filtered = useMemo(
+    () =>
+      posts.filter((post) => {
+        const matchCategory = category === '全部' || post.category === category
+        const matchKeyword =
+          !keyword ||
+          post.title.toLowerCase().includes(keyword.toLowerCase()) ||
+          post.summary.toLowerCase().includes(keyword.toLowerCase()) ||
+          post.category.toLowerCase().includes(keyword.toLowerCase()) ||
+          post.tags.some((tag) => tag.toLowerCase().includes(keyword.toLowerCase()))
+        return matchCategory && matchKeyword
+      }),
+    [posts, keyword, category],
+  )
+
+  const visiblePosts = filtered.slice(0, visibleCount)
+  const hasMore = visibleCount < filtered.length
+
+  // 筛选条件变化后回到第一批，避免停留在很靠后的位置
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE)
+    setLoadingMore(false)
+    if (timerRef.current) window.clearTimeout(timerRef.current)
+  }, [keyword, category])
+
+  const loadMore = useCallback(() => {
+    if (loadingMore || !hasMore) return
+    setLoadingMore(true)
+    timerRef.current = window.setTimeout(() => {
+      setVisibleCount((count) => Math.min(count + PAGE_SIZE, filtered.length))
+      setLoadingMore(false)
+    }, BATCH_DELAY)
+  }, [loadingMore, hasMore, filtered.length])
+
+  // 滚动到底部哨兵时自动加载下一批
+  useEffect(() => {
+    const node = sentinelRef.current
+    if (!node || !hasMore || loadingMore) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) loadMore()
+      },
+      { rootMargin: '200px' },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [hasMore, loadingMore, loadMore])
+
+  // 卸载时清理未完成的定时器
+  useEffect(
+    () => () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current)
+    },
+    [],
+  )
 
   return (
     <div>
@@ -82,7 +137,7 @@ export default function Blog() {
       )}
 
       <Row gutter={[16, 16]} style={{ marginTop: 16 }}>
-        {filtered.map((post) => (
+        {visiblePosts.map((post) => (
           <Col xs={24} sm={12} lg={8} key={post.slug}>
             <Card
               className="post-card"
@@ -115,6 +170,21 @@ export default function Blog() {
           <Empty description="没有匹配的文章" />
         </Card>
       )}
+
+      <div ref={sentinelRef} className="blog-load-more">
+        {loadingMore && (
+          <Space>
+            <Spin size="small" />
+            <Text type="secondary">正在加载更多文章…</Text>
+          </Space>
+        )}
+        {!loadingMore && hasMore && (
+          <Button onClick={loadMore}>加载更多（还有 {filtered.length - visibleCount} 篇）</Button>
+        )}
+        {!hasMore && filtered.length > 0 && (
+          <Text type="secondary">已加载全部 {filtered.length} 篇文章</Text>
+        )}
+      </div>
     </div>
   )
 }

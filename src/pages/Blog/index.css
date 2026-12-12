@@ -40,6 +40,15 @@
   white-space: nowrap;
 }
 
+/* 分批加载：底部哨兵区域，始终占位方便滚动监听 */
+.blog-load-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  margin-top: 16px;
+}
+
 @media (max-width: 640px) {
   .featured-inner {
     flex-direction: column;
