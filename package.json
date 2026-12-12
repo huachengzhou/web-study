@@ -1,0 +1,33 @@
+{
+  "name": "react-static-admin-blog",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "React 19 + Ant Design + TypeScript static admin/blog template with GitHub Pages deployment",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5.6.1",
+    "@reduxjs/toolkit": "^2.16.0",
+    "antd": "^5.29.3",
+    "dayjs": "^1.11.13",
+    "github-markdown-css": "^5.9.0",
+    "marked": "^15.0.12",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-redux": "^9.3.1",
+    "react-router-dom": "^6.30.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  }
+}

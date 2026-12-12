@@ -1,0 +1,13 @@
+.md-editor.ant-input {
+  min-height: 620px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.md-preview {
+  height: 620px;
+  overflow: auto;
+  padding-right: 8px;
+}
