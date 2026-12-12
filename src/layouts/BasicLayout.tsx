@@ -60,6 +60,9 @@ export default function BasicLayout() {
   const location = useLocation()
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchText, setSearchText] = useState('')
+  const [openMenuKeys, setOpenMenuKeys] = useState<string[]>(
+    location.pathname.startsWith('/json/') ? ['json-tools'] : [],
+  )
 
   const {
     siderCollapsed,
@@ -89,6 +92,14 @@ export default function BasicLayout() {
   useEffect(() => {
     document.documentElement.dataset.appTheme = themeMode
   }, [themeMode])
+
+  useEffect(() => {
+    if (location.pathname.startsWith('/json/')) {
+      setOpenMenuKeys((keys) =>
+        keys.includes('json-tools') ? keys : [...keys, 'json-tools'],
+      )
+    }
+  }, [location.pathname])
 
   const selectedMenuKey = location.pathname.startsWith('/blog/')
     ? '/blog'
@@ -141,6 +152,8 @@ export default function BasicLayout() {
               theme={siderTheme}
               items={menuItems}
               selectedKeys={[selectedMenuKey]}
+              openKeys={openMenuKeys}
+              onOpenChange={setOpenMenuKeys}
               onClick={({ key }) => navigate(key)}
             />
             {!siderCollapsed && (
