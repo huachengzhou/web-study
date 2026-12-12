@@ -28,6 +28,7 @@ import {
   BookOutlined,
   GithubOutlined,
   MenuFoldOutlined,
+  MenuOutlined,
   MenuUnfoldOutlined,
   MoonOutlined,
   SearchOutlined,
@@ -61,6 +62,10 @@ export default function BasicLayout() {
   const location = useLocation()
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchText, setSearchText] = useState('')
+  const [mobileSiderOpen, setMobileSiderOpen] = useState(false)
+  const [isMobile, setIsMobile] = useState(
+    () => window.innerWidth <= 991,
+  )
   const initialMenuKeys = location.pathname.startsWith('/json/')
     ? ['json-tools']
     : getToolGroupByPath(location.pathname)
@@ -96,6 +101,17 @@ export default function BasicLayout() {
   useEffect(() => {
     document.documentElement.dataset.appTheme = themeMode
   }, [themeMode])
+
+  // 监听视口宽度，切换移动端抽屉菜单模式
+  useEffect(() => {
+    const onResize = () => {
+      const mobile = window.innerWidth <= 991
+      setIsMobile(mobile)
+      if (!mobile) setMobileSiderOpen(false)
+    }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
 
   useEffect(() => {
     const requiredKey = location.pathname.startsWith('/json/')
@@ -135,34 +151,42 @@ export default function BasicLayout() {
       (route.title.includes(searchText) || route.path.includes(searchText)),
   )
 
+  const siderMenu = (
+    <Menu
+      mode="inline"
+      theme={siderTheme}
+      items={menuItems}
+      selectedKeys={[selectedMenuKey]}
+      openKeys={openMenuKeys}
+      onOpenChange={setOpenMenuKeys}
+      onClick={({ key }) => {
+        navigate(key)
+        setMobileSiderOpen(false)
+      }}
+    />
+  )
+
   return (
     <ConfigProvider theme={themeConfig}>
       <AntdApp>
         <Layout className="app-layout">
           <Sider
-            className="app-sider"
+            className={`app-sider ${isMobile ? 'app-sider-mobile-hidden' : ''}`}
             theme={siderTheme}
             width={220}
             collapsedWidth={80}
-            collapsed={siderCollapsed}
+            collapsed={siderCollapsed && !isMobile}
             breakpoint="lg"
             onBreakpoint={(broken) => {
               if (broken) dispatch(setSettingsOpen(false))
             }}
           >
             <div className="app-logo">
-              <span className="app-logo-mark">R</span>
-              {!siderCollapsed && <span className="app-logo-text">React Static</span>}
+              <span className="app-logo-text">
+                {siderCollapsed ? 'RS' : 'React Static'}
+              </span>
             </div>
-            <Menu
-              mode="inline"
-              theme={siderTheme}
-              items={menuItems}
-              selectedKeys={[selectedMenuKey]}
-              openKeys={openMenuKeys}
-              onOpenChange={setOpenMenuKeys}
-              onClick={({ key }) => navigate(key)}
-            />
+            {siderMenu}
             {!siderCollapsed && (
               <div className="sider-footer">v1.0.0 · static template</div>
             )}
@@ -173,10 +197,13 @@ export default function BasicLayout() {
               <Space size="middle">
                 <Button
                   type="text"
-                  icon={
-                    siderCollapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />
+                  className="mobile-menu-trigger"
+                  icon={isMobile ? <MenuOutlined /> : siderCollapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+                  onClick={() =>
+                    isMobile
+                      ? setMobileSiderOpen(true)
+                      : dispatch(toggleSider())
                   }
-                  onClick={() => dispatch(toggleSider())}
                 />
                 <Breadcrumb items={breadcrumbItems} />
               </Space>
@@ -311,6 +338,23 @@ export default function BasicLayout() {
             </Content>
           </Layout>
         </Layout>
+
+        <Drawer
+          className="mobile-sider-drawer"
+          title={
+            <div className="app-logo" style={{ border: 'none', padding: 0, height: 'auto' }}>
+              <span className="app-logo-text">React Static</span>
+            </div>
+          }
+          placement="left"
+          open={mobileSiderOpen}
+          onClose={() => setMobileSiderOpen(false)}
+          width={260}
+          styles={{ body: { padding: 0 } }}
+        >
+          {siderMenu}
+          <div className="sider-footer">v1.0.0 · static template</div>
+        </Drawer>
 
         <Drawer
           title="项目设置"

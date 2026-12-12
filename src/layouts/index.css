@@ -21,29 +21,23 @@ body,
   height: 56px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: flex-start;
   padding: 0 18px;
   border-bottom: 1px solid rgba(127, 127, 127, 0.18);
   white-space: nowrap;
   overflow: hidden;
 }
 
-.app-logo-mark {
-  flex: none;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #1677ff, #722ed1);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-}
-
 .app-logo-text {
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.3px;
+}
+
+/* 折叠状态下侧栏宽度 80px，文字居中显示缩写 */
+.app-sider.ant-layout-sider-collapsed .app-logo {
+  justify-content: center;
+  padding: 0;
 }
 
 .sider-footer {
@@ -211,8 +205,9 @@ html[data-app-theme='dark'] .page-card {
   font-size: 12px;
 }
 
+/* 移动端：固定侧栏让位给抽屉 */
 @media (max-width: 991px) {
-  .app-sider {
+  .app-sider.app-sider-mobile-hidden {
     display: none;
   }
 
@@ -222,6 +217,57 @@ html[data-app-theme='dark'] .page-card {
   }
 
   .avatar-name {
+    display: none;
+  }
+
+  /* 汉堡按钮始终可见 */
+  .mobile-menu-trigger {
+    display: inline-flex;
+  }
+
+  /* 顶栏收紧：面包屑省略、非关键按钮隐藏，避免拥挤 */
+  .app-header > .ant-space:first-child {
+    overflow: hidden;
+  }
+
+  .app-header .ant-breadcrumb {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .app-header .ant-space-item .anticon-search,
+  .app-header > .ant-space:last-child > .ant-space-item:nth-child(2) {
+    display: none;
+  }
+
+  .app-content {
+    padding: 12px;
+  }
+
+  .page-card {
+    padding: 14px;
+  }
+}
+
+/* 抽屉里的菜单占满宽度 */
+.mobile-sider-drawer .ant-drawer-body {
+  padding: 0 !important;
+}
+
+.mobile-sider-drawer .ant-menu {
+  border-inline-end: none !important;
+}
+
+.mobile-sider-drawer .sider-footer {
+  position: static;
+  padding: 16px 0;
+}
+
+/* 桌面端隐藏抽屉触发器（保险，逻辑里已按 isMobile 控制图标） */
+@media (min-width: 992px) {
+  .mobile-sider-drawer {
     display: none;
   }
 }
