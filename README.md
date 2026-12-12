@@ -14,7 +14,7 @@
 | 路由 | react-router-dom 6（HashRouter） |
 | Markdown | marked 15 + github-markdown-css 5 |
 | 构建 | Vite 6 + @vitejs/plugin-react |
-| 部署 | GitHub Actions → GitHub Pages |
+| 部署 | GitHub Actions → `gh-pages` 分支 → GitHub Pages |
 
 ## 已实现的功能
 
@@ -23,22 +23,26 @@
 - 多标签页：新增 / 切换 / 关闭 / 关闭其他，固定首页标签不可关闭
 - 设置抽屉：明暗主题、侧栏明暗、主题色、标签页显隐，均通过 Redux 驱动
 - 示例页面：仪表盘、数据表格、表单、Markdown 演示、博客列表 / 详情、关于
+- **JSON 工具**子菜单：JSON 格式化 / 校验 / 修复 / 压缩 / 键排序 / 转义，JSON 转义与 Unicode 互转，JSON 与 URL 参数互转，JSON 生成 C# 实体类
+- **转换 / 代码 / 文本 / 计算 / 解析**五个工具子菜单（配置驱动，与 JSON 工具同一形态）：命名互转、HTML/JS、Unicode、大小写、数字金额、进制、YAML/JSON/Properties；JS/CSS/SQL/XML 美化压缩；文本去重、行号、脱敏、提取、替换、随机生成；房贷、时间戳、Hash；正则与 UserAgent 解析。截图中的广告位 / 评论区 / 站点推广未实现，重复功能已合并
 - **所有示例数据在运行时随机生成**，刷新或点击「刷新数据」会变化，没有写死
-- 博客文章以 `.md` 文件形式存放于 `src/posts/`，构建期静态打包，解析 frontmatter
-- GitHub Actions：push 到 `main` 自动构建并部署到 Pages；另有 PR 的 CI 类型检查
+- 博客文章以 `.md` 文件形式存放于 `src/posts/`（支持任意层级子目录），构建期静态打包，解析 frontmatter；文件夹自动成为分类
+- 博客列表**分批加载**：首屏只渲染 `PAGE_SIZE`（默认 4）篇，滚动到底部自动加载下一批（带过渡动画），也可点「加载更多」；搜索 / 分类切换后重置到第一批。文章很多时不会一次性渲染全部卡片（参数见 `src/pages/Blog/index.tsx` 顶部）
+- 单个 GitHub Actions 配置文件：push 到 `main` 自动构建，把 `dist/` 作为孤儿分支发布到 `gh-pages`
 
 ## 目录结构
 
 ```text
 react-static-template/
 ├── .github/workflows/
-│   ├── deploy.yml              # 构建并部署到 GitHub Pages
-│   └── ci.yml                  # PR / 非 main 分支的类型检查与构建
+│   └── buildAndDeploy.yml      # 唯一 workflow：构建并推送 dist/ 到 gh-pages 分支
 ├── public/
 │   └── .nojekyll               # 避免 Pages 忽略 _ 开头的文件
 ├── src/
 │   ├── components/
-│   │   └── MarkdownRenderer/   # marked + github-markdown-css 渲染器（含暗色变量覆盖）
+│   │   ├── MarkdownRenderer/   # marked + github-markdown-css 渲染器（含暗色变量覆盖）
+│   │   ├── JsonEditor/         # 带行号、复制、全屏的 JSON 文本编辑器
+│   │   └── ToolWorkbench/      # 配置驱动的通用工具工作台（输入 + 选项 + 操作 + 输出）
 │   ├── layouts/
 │   │   ├── BasicLayout.tsx     # 侧栏 + 顶栏 + 标签页 + 内容区 + 设置抽屉
 │   │   └── index.css
@@ -49,23 +53,36 @@ react-static-template/
 │   │   ├── MarkdownDemo/       # 编辑 / 预览 / 分栏
 │   │   ├── TableDemo/          # 搜索、筛选、排序、分页、多选
 │   │   ├── FormDemo/           # 表单校验与随机填充
+│   │   ├── JsonFormat/         # 格式化 / 校验 / 修复 / 压缩 / 排序 / 转义
+│   │   ├── JsonEscape/         # 转义、Unicode / 中文符号互转
+│   │   ├── JsonUrl/            # JSON 与 URL 参数互转
+│   │   ├── JsonEntity/         # 生成 C# 实体类
+│   │   ├── JsonTools/          # JSON 工具页共用样式
+│   │   ├── Tools/              # 转换 / 代码 / 文本 / 计算 / 解析工具入口
+│   │   │   └── custom/         # 进制、贷款、时间戳、正则、UA、Hash 专属页
 │   │   ├── About/              # 技术栈、设计思路、使用说明
 │   │   └── index.css
-│   ├── posts/                  # Markdown 文章源文件内容
+│   ├── posts/                  # Markdown 文章源文件内容（递归扫描）
 │   │   ├── 2026-01-15-react19-ant-design.md
 │   │   ├── 2026-02-20-static-blog-github-pages.md
 │   │   ├── 2026-03-08-redux-toolkit-notes.md
-│   │   └── 2026-04-12-markdown-cheatsheet.md
+│   │   ├── 2026-04-12-markdown-cheatsheet.md
+│   │   └── markdown/           # 子目录示例，文件夹名即分类
+│   │       └── nested-markdown-guide.md
 │   ├── router/
 │   │   └── routes.tsx          # 菜单配置、路由元信息、页面懒加载
 │   ├── store/
 │   │   ├── index.ts            # configureStore
 │   │   ├── hooks.ts            # useAppDispatch / useAppSelector
 │   │   └── slices/appSlice.ts  # UI 状态与标签页逻辑
+│   ├── tools/                  # 通用工具：纯函数 + 菜单/按钮注册表
+│   │   ├── functions.ts        # 各类转换函数（输入输出均为字符串）
+│   │   └── registry.ts         # 分组、路径、示例、按钮、选项的唯一数据源
 │   ├── types/index.ts
 │   ├── utils/
 │   │   ├── random.ts           # 随机用户 / 趋势 / 动态生成
-│   │   └── posts.ts            # glob 导入 md + frontmatter 解析
+│   │   ├── posts.ts            # 递归 glob 导入 md + frontmatter / 分类解析
+│   │   └── jsonTools.ts       # 格式化 / 转义 / URL 互转 / C# 实体类生成
 │   ├── App.tsx                 # HashRouter 与路由表
 │   ├── main.tsx                # Provider 挂载
 │   └── index.css               # 全局样式
@@ -81,7 +98,7 @@ react-static-template/
 ```bash
 cd react-static-template
 npm install
-npm run dev        # http://localhost:5173
+npm run dev        # http://localhost:25173
 ```
 
 其他命令：
@@ -94,16 +111,17 @@ npm run preview    # 本地预览 dist/
 
 ## 部署到 GitHub Pages
 
-1. 新建一个仓库，把本项目文件推到 `main` 分支。
-2. 进入仓库 **Settings → Pages → Build and deployment**，Source 选择 **GitHub Actions**。
-3. 推送任意提交（或在 Actions 页手动触发 `Deploy Static Site to GitHub Pages`）。
-4. workflow 会自动完成：
-   - 判断仓库类型并计算 `VITE_BASE_PATH`（项目站点为 `/仓库名/`，`xxx.github.io` 为 `/`）；
-   - `npm ci` → `npm run build`；
-   - 上传 `dist/` 并由 `actions/deploy-pages` 发布。
-5. 部署完成后，Actions 日志会输出访问地址，格式通常是 `https://<用户名>.github.io/<仓库名>/`。
+仓库已推到 GitHub 后，按下面方式配置一次即可：
 
-> 本地想模拟项目站点路径：`VITE_BASE_PATH=/my-repo/ npm run build && npm run preview`。
+1. 进入仓库 **Settings → Pages → Build and deployment**，Source 选择 **Deploy from a branch**，分支选 **`gh-pages`**、目录选 **`/ (root)`**。第一次部署前如果该分支还不存在，可以先推送一次 `main` 让 workflow 创建它。
+2. 之后每次 push 到 `main`，`.github/workflows/buildAndDeploy.yml` 会自动执行：
+   - checkout、`setup-node@v4`（Node.js **22**，不用 16）、`npm install`；
+   - 自动判断仓库类型并计算 `VITE_BASE_PATH`（项目站点为 `/仓库名/`，`xxx.github.io` 为 `/`），保证静态资源路径正确；
+   - `npm run build`（内含 TypeScript 检查），产出 `dist/`；
+   - 用 `peaceiris/actions-gh-pages@v3` 把 `dist/` 以 `force_orphan: true` 发布成全新的 `gh-pages` 分支，旧文件不会残留。
+3. 访问地址通常是 `https://<用户名>.github.io/<仓库名>/`；用户站点则是 `https://<用户名>.github.io/`。
+
+> 这样编译后的 HTML 独立存在于 `gh-pages` 分支，源码分支保持干净。本地模拟项目站点路径：`VITE_BASE_PATH=/my-repo/ npm run build && npm run preview`。
 
 ## 如何扩展
 
@@ -117,12 +135,13 @@ npm run preview    # 本地预览 dist/
 
 ### 新增一篇博客文章
 
-在 `src/posts/` 下新建 `.md` 文件，文件名即 slug：
+在 `src/posts/` 下新建 `.md` 文件，也可以建子目录放进去，扫描是递归的：
 
 ```markdown
 ---
 title: 文章标题
 date: 2026-05-01
+category: 可选分类，不写则取所在文件夹名
 tags: 标签A, 标签B
 summary: 列表页展示的一句话简介
 ---
@@ -132,7 +151,17 @@ summary: 列表页展示的一句话简介
 正文使用标准 Markdown 语法。
 ```
 
-保存后列表页会自动出现，详情页路径为 `/#/blog/<文件名不含扩展名>`。
+规则：
+
+- 根目录文章的 slug 为文件名（不含 `.md`），分类显示为「未分类」。
+- 子目录文章会把每一级目录名拼进 slug，例如 `markdown/nested-markdown-guide.md` → `markdown-nested-markdown-guide`，分类为 `markdown`；多级目录如 `markdown/advanced/tips.md` → 分类 `markdown / advanced`、slug `markdown-advanced-tips`。
+- frontmatter 里的 `category` 优先级高于文件夹名；不同目录的同名文件不会冲突。
+
+保存后列表页会自动出现，并可按分类筛选；详情页路径为 `/#/blog/<slug>`。
+
+### JSON 工具页面
+
+四个页面路径分别是 `/#/json/format`、`/#/json/escape`、`/#/json/url`、`/#/json/entity`。带行号和复制按钮的编辑框在 `src/components/JsonEditor`，所有转换逻辑都是 `src/utils/jsonTools.ts` 里的纯函数，不依赖后端。
 
 ### 修改随机数据
 
@@ -141,7 +170,7 @@ summary: 列表页展示的一句话简介
 ## 设计说明
 
 - **路由用 HashRouter**：静态托管不需要任何服务端 404 回退规则，刷新详情页也不会 404；代价是 URL 中带 `#`。
-- **配置表驱动 UI**：`routes.tsx` 是菜单、面包屑、搜索的唯一数据源，避免多处维护。
+- **配置表驱动 UI**：`routes.tsx` 是菜单、面包屑、搜索的唯一数据源，避免多处维护。通用工具同理：`src/tools/registry.ts` 定义分组、路径、按钮和示例，`src/pages/Tools` 按配置分发到工作台或专属组件；新增工具优先在 `functions.ts` 加纯函数、在 `registry.ts` 加一条配置，无需改动菜单和路由代码。
 - **UI 状态进 Redux**：折叠、主题、主题色、标签页都是跨组件共享状态；页面业务数据仍留在组件本地，避免把 Redux 当缓存滥用。
 - **Markdown 静态化**：`import.meta.glob(..., { query: '?raw' })` 在构建期把 md 变成字符串，运行时只做解析与渲染，没有额外请求。
 - **暗色 Markdown**：github-markdown-css 的变量绑定在系统媒体查询里，因此组件额外用 `html[data-app-theme='dark']` 覆盖关键变量，让应用主题切换能真正生效。
@@ -149,7 +178,7 @@ summary: 列表页展示的一句话简介
 ## 注意事项
 
 - `MarkdownRenderer` 使用 `dangerouslySetInnerHTML`。本模板的 Markdown 全部来自项目内可信文件；如果要改成用户投稿内容，请先接入 DOMPurify 等清洗库。
-- `npm ci` 要求 `package-lock.json` 存在；首次本地开发用 `npm install` 即可。
+- 本地开发用 `npm install` 即可；workflow 里固定使用 `npm install`，与仓库中是否提交 lock 文件无关。
 - Ant Design 5 与 React 19 已兼容；升级 antd 大版本时建议先跑 `npm run typecheck`。
 
 

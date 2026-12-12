@@ -49,6 +49,7 @@ import {
   toggleThemeMode,
 } from '@/store/slices/appSlice'
 import { getRouteTitle, menuItems, routeMeta } from '@/router/routes'
+import { getToolGroupByPath } from '@/tools/registry'
 import { generateActivities, randomPick } from '@/utils/random'
 import './index.css'
 
@@ -60,9 +61,12 @@ export default function BasicLayout() {
   const location = useLocation()
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchText, setSearchText] = useState('')
-  const [openMenuKeys, setOpenMenuKeys] = useState<string[]>(
-    location.pathname.startsWith('/json/') ? ['json-tools'] : [],
-  )
+  const initialMenuKeys = location.pathname.startsWith('/json/')
+    ? ['json-tools']
+    : getToolGroupByPath(location.pathname)
+      ? [getToolGroupByPath(location.pathname)!.key]
+      : []
+  const [openMenuKeys, setOpenMenuKeys] = useState<string[]>(initialMenuKeys)
 
   const {
     siderCollapsed,
@@ -94,9 +98,12 @@ export default function BasicLayout() {
   }, [themeMode])
 
   useEffect(() => {
-    if (location.pathname.startsWith('/json/')) {
+    const requiredKey = location.pathname.startsWith('/json/')
+      ? 'json-tools'
+      : getToolGroupByPath(location.pathname)?.key
+    if (requiredKey) {
       setOpenMenuKeys((keys) =>
-        keys.includes('json-tools') ? keys : [...keys, 'json-tools'],
+        keys.includes(requiredKey) ? keys : [...keys, requiredKey],
       )
     }
   }, [location.pathname])

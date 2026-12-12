@@ -1,0 +1,51 @@
+.tool-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 4px 0 14px;
+}
+
+.tool-action-bar .ant-select {
+  min-width: 150px;
+}
+
+/* 自定义工具页通用小部件 */
+.tool-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.tool-field > label {
+  min-width: 72px;
+  color: rgba(0, 0, 0, 0.65);
+  font-size: 13px;
+}
+
+.tool-result-box {
+  min-height: 72px;
+  padding: 10px 12px;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.02);
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 13px;
+}
+
+html[data-app-theme='dark'] .tool-result-box {
+  border-color: #303030;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.tool-result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}

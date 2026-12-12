@@ -18,8 +18,9 @@ export interface UserRecord {
 
 export interface BlogPost {
   slug: string
-  title: string
+  /** 文章所在子目录，根目录文章为「未分类」 */
   category: string
+  title: string
   date: string
   tags: string[]
   summary: string

@@ -15,6 +15,7 @@ import {
 } from '@ant-design/icons'
 import type { MenuProps } from 'antd'
 import type { RouteMeta } from '@/types'
+import { toolGroups, tools } from '@/tools/registry'
 
 export const routeMeta: RouteMeta[] = [
   { path: '/dashboard', title: '仪表盘', group: '概览' },
@@ -27,6 +28,11 @@ export const routeMeta: RouteMeta[] = [
   { path: '/json/escape', title: 'JSON 转义', group: 'JSON 工具' },
   { path: '/json/url', title: 'JSON 与 URL 参数互转', group: 'JSON 工具' },
   { path: '/json/entity', title: 'JSON 生成实体类', group: 'JSON 工具' },
+  ...tools.map((tool) => ({
+    path: `/tools/${tool.id}`,
+    title: tool.title,
+    group: tool.group,
+  })),
   { path: '/about', title: '关于模板', group: '系统' },
 ]
 
@@ -43,7 +49,16 @@ const icons: Record<string, ReactNode> = {
   '/about': <InfoCircleOutlined />,
 }
 
-const groups = ['概览', '内容管理', '组件示例', 'JSON 工具', '系统']
+const groups = [
+  '概览',
+  '内容管理',
+  '组件示例',
+  'JSON 工具',
+  ...toolGroups.map((group) => group.name),
+  '系统',
+]
+
+const submenuKeys = new Set(['json-tools', ...toolGroups.map((group) => group.key)])
 
 export const menuItems: MenuProps['items'] = groups.map((group) => {
   const children = routeMeta
@@ -57,8 +72,16 @@ export const menuItems: MenuProps['items'] = groups.map((group) => {
   if (group === 'JSON 工具') {
     return { key: 'json-tools', icon: <ToolOutlined />, label: group, children }
   }
+
+  const toolGroup = toolGroups.find((item) => item.name === group)
+  if (toolGroup) {
+    return { key: toolGroup.key, icon: toolGroup.icon, label: group, children }
+  }
+
   return { type: 'group' as const, label: group, children }
 })
+
+export const submenuRootKeys = [...submenuKeys]
 
 export function getRouteTitle(pathname: string): string {
   if (pathname.startsWith('/blog/')) return '文章详情'
@@ -77,5 +100,6 @@ export const pages = {
   jsonEscape: lazy(() => import('@/pages/JsonEscape')),
   jsonUrl: lazy(() => import('@/pages/JsonUrl')),
   jsonEntity: lazy(() => import('@/pages/JsonEntity')),
+  tools: lazy(() => import('@/pages/Tools')),
   about: lazy(() => import('@/pages/About')),
 }
