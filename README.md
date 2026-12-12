@@ -151,3 +151,6 @@ summary: 列表页展示的一句话简介
 - `MarkdownRenderer` 使用 `dangerouslySetInnerHTML`。本模板的 Markdown 全部来自项目内可信文件；如果要改成用户投稿内容，请先接入 DOMPurify 等清洗库。
 - `npm ci` 要求 `package-lock.json` 存在；首次本地开发用 `npm install` 即可。
 - Ant Design 5 与 React 19 已兼容；升级 antd 大版本时建议先跑 `npm run typecheck`。
+
+
+## example 是学习文件夹

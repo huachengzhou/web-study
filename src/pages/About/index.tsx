@@ -26,7 +26,7 @@ const structure = [
 const commands = [
   '```bash',
   'npm install       # 安装依赖',
-  'npm run dev       # 本地开发 http://localhost:5173',
+  'npm run dev       # 本地开发 http://localhost:25173',
   'npm run build     # 类型检查 + 打包到 dist/',
   'npm run preview   # 本地预览打包结果',
   '```',

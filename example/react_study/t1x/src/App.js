@@ -1,0 +1,34 @@
+import logo from './logo.svg';
+import './App.css';
+import MyRandomImage from "./pages/MyRandomImage";
+import {ProductCpn} from "./pages/ProductCpn";
+
+
+function App() {
+    // 注意：这里你需要替换成你的 base64 原图，logo 是 svg，也可以传给它测试
+    const originImg = logo;
+
+    return (
+        <div className="App">
+            <header className="App-header">
+                <img src={logo} className="App-logo" alt="logo"/>
+                <MyRandomImage></MyRandomImage>
+                <ProductCpn/>
+                <p>
+                    Edit <code>src/App.js</code> and save to reload.
+                </p>
+
+                <p>this is App</p>
+                <a
+                    className="App-link"
+                    href="https://reactjs.org"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Learn React
+                </a>
+            </header>
+        </div>
+    );
+}
+
+export default App;
