@@ -182,7 +182,7 @@ export default function ToolWorkbench({ tool }: ToolWorkbenchProps) {
           }
           styles={{ body: { padding: 0 } }}
         >
-          <JsonEditor value={output} placeHolder={"输出"} readOnly minHeight={220} />
+          <JsonEditor placeHolder={"输出"}   value={output} readOnly minHeight={220} />
         </Card>
       </div>
 

@@ -431,7 +431,7 @@ console.log(greet("World"));`,
   /* ========== 计算工具 ========== */
   {
     id: 'loan',
-    title: '房贷与租金计算器',
+    title: '房贷与房租计算器',
     group: '计算工具',
     description: '合并房贷 / 商业贷款 / 公积金贷款 / 租金 / 借款利息计算器。',
     sample: '',

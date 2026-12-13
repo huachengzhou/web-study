@@ -49,7 +49,7 @@ import {
   toggleSider,
   toggleThemeMode,
 } from '@/store/slices/appSlice'
-import { getGroupKeyByPath, getRouteTitle, menuItems, routeMeta } from '@/router/routes'
+import { getGroupKeysByPath, getRouteTitle, menuItems, routeMeta } from '@/router/routes'
 import { generateActivities, randomPick } from '@/utils/random'
 import './index.css'
 
@@ -65,9 +65,8 @@ export default function BasicLayout() {
   const [isMobile, setIsMobile] = useState(
     () => window.innerWidth <= 991,
   )
-  const initialGroupKey = getGroupKeyByPath(location.pathname)
   const [openMenuKeys, setOpenMenuKeys] = useState<string[]>(
-    initialGroupKey ? [initialGroupKey] : [],
+    getGroupKeysByPath(location.pathname),
   )
 
   const {
@@ -111,12 +110,15 @@ export default function BasicLayout() {
   }, [])
 
   useEffect(() => {
-    const requiredKey = getGroupKeyByPath(location.pathname)
-    if (requiredKey) {
-      setOpenMenuKeys((keys) =>
-        keys.includes(requiredKey) ? keys : [...keys, requiredKey],
-      )
+    const requiredKeys = getGroupKeysByPath(location.pathname)
+    if (requiredKeys.length) {
+      // 嵌套 submenu 需要父级先挂载，用 rAF 延后一帧再展开子级
+      const frame = requestAnimationFrame(() => {
+        setOpenMenuKeys((keys) => [...new Set([...keys, ...requiredKeys])])
+      })
+      return () => cancelAnimationFrame(frame)
     }
+    return undefined
   }, [location.pathname])
 
   const selectedMenuKey = location.pathname.startsWith('/blog/')

@@ -1,10 +1,13 @@
 import { lazy, type ReactNode } from 'react'
 import {
+  AccountBookOutlined,
   ApartmentOutlined,
   AppstoreOutlined,
   BookOutlined,
+  CalculatorOutlined,
   CodeOutlined,
   DashboardOutlined,
+  ExperimentOutlined,
   FileTextOutlined,
   FormOutlined,
   InfoCircleOutlined,
@@ -14,10 +17,12 @@ import {
   SwapOutlined,
   TableOutlined,
   ToolOutlined,
+  WalletOutlined,
 } from '@ant-design/icons'
 import type { MenuProps } from 'antd'
 import type { RouteMeta } from '@/types'
 import { toolGroups, tools } from '@/tools/registry'
+import { calcGroups, calcTools } from '@/financeMath/registry'
 
 export const routeMeta: RouteMeta[] = [
   { path: '/dashboard', title: '仪表盘', group: '概览' },
@@ -32,6 +37,11 @@ export const routeMeta: RouteMeta[] = [
   { path: '/json/entity', title: 'JSON 生成实体类', group: 'JSON 工具' },
   ...tools.map((tool) => ({
     path: `/tools/${tool.id}`,
+    title: tool.title,
+    group: tool.group,
+  })),
+  ...calcTools.map((tool) => ({
+    path: `/finance/${tool.id}`,
     title: tool.title,
     group: tool.group,
   })),
@@ -51,6 +61,38 @@ const icons: Record<string, ReactNode> = {
   '/about': <InfoCircleOutlined />,
 }
 
+/** 财务商业数学工具二级分组的图标与 key 前缀 */
+const financeGroupMeta: Record<string, { key: string; icon: ReactNode }> = {
+  '财务计算': { key: 'fm-finance', icon: <WalletOutlined /> },
+  '数学计算': { key: 'fm-math', icon: <CalculatorOutlined /> },
+  '单位换算': { key: 'fm-unit', icon: <SwapOutlined /> },
+  '几何与物理': { key: 'fm-geometry', icon: <ExperimentOutlined /> },
+}
+
+/** 大菜单：财务商业数学工具 → 二级分组 → 工具项（三级） */
+const financeMathMenu: MenuProps['items'] = [
+  {
+    key: 'finance-math',
+    icon: <AccountBookOutlined />,
+    label: '财务商业数学工具',
+    children: calcGroups.map((group) => {
+      const meta = financeGroupMeta[group.name]
+      return {
+        key: meta.key,
+        icon: meta.icon,
+        label: group.name,
+        children: calcTools
+          .filter((tool) => tool.group === group.key)
+          .map((tool) => ({
+            key: `/finance/${tool.id}`,
+            icon: <ReadOutlined />,
+            label: tool.title,
+          })),
+      }
+    }),
+  },
+]
+
 /**
  * 一级菜单配置。每一项都是可折叠展开的 submenu（与 JSON 工具形态一致），
  * 不再是纯文字的 group。key 同时用于进入页面时自动展开对应分组。
@@ -68,26 +110,47 @@ const groupConfigs: { name: string; key: string; icon: ReactNode }[] = [
   { name: '系统', key: 'system', icon: <SettingOutlined /> },
 ]
 
-export const menuItems: MenuProps['items'] = groupConfigs.map((group) => ({
+const flatMenuItems: MenuProps['items'] = groupConfigs.map((group) => ({
   key: group.key,
   icon: group.icon,
   label: group.name,
   children: routeMeta
-      .filter((route) => route.group === group.name && !route.hideInMenu)
-      .map((route) => ({
-        key: route.path,
-        icon: icons[route.path] ?? <ReadOutlined />,
-        label: route.title,
-      })),
+    .filter((route) => route.group === group.name && !route.hideInMenu)
+    .map((route) => ({
+      key: route.path,
+      icon: icons[route.path] ?? <ReadOutlined />,
+      label: route.title,
+    })),
 }))
 
-export const submenuRootKeys = groupConfigs.map((group) => group.key)
+// 财务商业数学大菜单插在「系统」之前
+const systemIndex = flatMenuItems.findIndex((item) => item?.key === 'system')
+export const menuItems: MenuProps['items'] = [
+  ...flatMenuItems.slice(0, systemIndex),
+  ...financeMathMenu,
+  ...flatMenuItems.slice(systemIndex),
+]
 
-/** 根据当前路径找到所属一级分组 key；文章详情归入「内容管理」 */
-export function getGroupKeyByPath(pathname: string): string | undefined {
+export const submenuRootKeys = [
+  ...groupConfigs.map((group) => group.key),
+  'finance-math',
+  ...Object.values(financeGroupMeta).map((meta) => meta.key),
+]
+
+/**
+ * 根据当前路径找到需要展开的菜单 key 列表（支持三级：大菜单 + 二级分组）。
+ * 文章详情归入「内容管理」。
+ */
+export function getGroupKeysByPath(pathname: string): string[] {
+  if (pathname.startsWith('/finance/')) {
+    const tool = calcTools.find((item) => `/finance/${item.id}` === pathname)
+    const groupKey = tool ? financeGroupMeta[calcGroups.find((g) => g.key === tool.group)?.name ?? '']?.key : undefined
+    return groupKey ? ['finance-math', groupKey] : ['finance-math']
+  }
   const path = pathname.startsWith('/blog/') ? '/blog' : pathname
   const groupName = routeMeta.find((route) => route.path === path)?.group
-  return groupConfigs.find((group) => group.name === groupName)?.key
+  const group = groupConfigs.find((item) => item.name === groupName)
+  return group ? [group.key] : []
 }
 
 export function getRouteTitle(pathname: string): string {
@@ -108,5 +171,6 @@ export const pages = {
   jsonUrl: lazy(() => import('@/pages/JsonUrl')),
   jsonEntity: lazy(() => import('@/pages/JsonEntity')),
   tools: lazy(() => import('@/pages/Tools')),
+  financeMath: lazy(() => import('@/pages/FinanceMath')),
   about: lazy(() => import('@/pages/About')),
 }
