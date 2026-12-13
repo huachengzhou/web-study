@@ -62,7 +62,6 @@ const round2 = (value: number) => Math.round((value + Number.EPSILON) * 100) / 1
 
 /**
  * 计算 [start, endExclusive) 覆盖的月数（可为小数）。
- * 完整月按 1 计，零散天数按当月天数折算，避免整月被少算。
  */
 function monthsCovered(start: dayjs.Dayjs, endExclusive: dayjs.Dayjs): number {
   let months = 0
@@ -77,12 +76,6 @@ function monthsCovered(start: dayjs.Dayjs, endExclusive: dayjs.Dayjs): number {
   return months
 }
 
-/**
- * 生成完整租房交费计划：
- * - 按付款周期逐期推进，末期不足完整周期按实际天数折算
- * - 押金只在首期收取，退租可退（不计入实际居住成本）
- * - 每期金额按分摊人数平摊
- */
 export function calcRentPlan(input: RentPlanInput): RentPlanResult {
   const empty: RentPlanResult = {
     rows: [],
@@ -117,7 +110,6 @@ export function calcRentPlan(input: RentPlanInput): RentPlanResult {
   const rows: RentPeriod[] = []
   let cursor = start
   let cumulative = 0
-  // 安全护栏：最多 600 期（月付约 50 年），避免异常输入导致死循环
   const MAX_PERIODS = 600
 
   while ((cursor.isBefore(end) || cursor.isSame(end, 'day')) && rows.length < MAX_PERIODS) {
@@ -125,12 +117,31 @@ export function calcRentPlan(input: RentPlanInput): RentPlanResult {
     const naturalEnd = fullEnd.subtract(1, 'day')
     const coverEnd = naturalEnd.isAfter(end, 'day') ? end : naturalEnd
     const days = coverEnd.diff(cursor, 'day') + 1
-    // 末期按实际覆盖月数折算（完整月算整月，零散天数按当月天数折算）
-    const coveredMonths = monthsCovered(cursor, coverEnd.add(1, 'day'))
-    const partialMonths = round2(cycle - coveredMonths) > 0.001
 
-    const rent = round2(monthlyRent * coveredMonths)
-    const misc = round2(monthlyMisc * coveredMonths)
+    // 新增特判：如果刚好走到退租日，且之前已经有完整的期数记录，且这一期只覆盖了这一天
+    // 说明这是为了凑整月/整年所选的退房日，直接忽略，不再额外生成一期。
+    if (cursor.isSame(end, 'day') && rows.length > 0 && coverEnd.isSame(cursor, 'day')) {
+      break
+    }
+
+    // 判断是否为完整周期（没有被退租日期截断）
+    const isFullCycle = coverEnd.isSame(naturalEnd, 'day')
+    const isPartial = !isFullCycle
+
+    let rent = 0
+    let misc = 0
+
+    if (isFullCycle) {
+      // 完整周期：直接按付款周期的固定月数计算，不受大小月影响
+      rent = round2(monthlyRent * cycle)
+      misc = round2(monthlyMisc * cycle)
+    } else {
+      // 不足整期：按实际覆盖月数进行天数折算
+      const coveredMonths = monthsCovered(cursor, coverEnd.add(1, 'day'))
+      rent = round2(monthlyRent * coveredMonths)
+      misc = round2(monthlyMisc * coveredMonths)
+    }
+
     const periodDeposit = rows.length === 0 ? deposit : 0
     const total = round2(rent + misc + periodDeposit)
     cumulative = round2(cumulative + total)
@@ -148,7 +159,7 @@ export function calcRentPlan(input: RentPlanInput): RentPlanResult {
       total,
       perPerson: round2(total / people),
       cumulative,
-      isPartial: partialMonths,
+      isPartial,
     })
 
     cursor = fullEnd
