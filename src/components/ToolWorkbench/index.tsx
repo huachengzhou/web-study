@@ -142,7 +142,7 @@ export default function ToolWorkbench({ tool }: ToolWorkbenchProps) {
           size="small"
           styles={{ body: { padding: 0 } }}
         >
-          <JsonEditor value={input} onChange={setInput} minHeight={420} />
+          <JsonEditor placeHolder={"输入"}  value={input} onChange={setInput} minHeight={220} />
         </Card>
         <Card
           title={
@@ -182,7 +182,7 @@ export default function ToolWorkbench({ tool }: ToolWorkbenchProps) {
           }
           styles={{ body: { padding: 0 } }}
         >
-          <JsonEditor value={output} readOnly minHeight={420} />
+          <JsonEditor value={output} placeHolder={"输出"} readOnly minHeight={220} />
         </Card>
       </div>
 

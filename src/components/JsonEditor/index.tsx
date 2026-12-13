@@ -10,6 +10,7 @@ interface JsonEditorProps {
   value: string
   onChange?: (value: string) => void
   readOnly?: boolean
+  placeHolder?: string
   fullscreen?: boolean
   folded?: boolean
   label?: ReactNode
@@ -26,6 +27,7 @@ export function JsonEditor({
   label,
   showCopy = false,
   minHeight = 420,
+  placeHolder
 }: JsonEditorProps) {
   const gutterRef = useRef<HTMLDivElement>(null)
   const displayed = folded ? foldText(value) : value
@@ -63,7 +65,9 @@ export function JsonEditor({
           }}
           readOnly={readOnly}
           spellCheck={false}
-          rows={18}
+          rows={5}
+          maxLength={18}
+          placeholder={placeHolder}
           style={{ minHeight }}
         />
       </div>

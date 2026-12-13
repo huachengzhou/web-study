@@ -24,8 +24,8 @@ export const routeMeta: RouteMeta[] = [
   { path: '/blog', title: '博客列表', group: '内容管理' },
   { path: '/blog/:slug', title: '文章详情', group: '内容管理', hideInMenu: true },
   { path: '/markdown', title: 'Markdown 演示', group: '内容管理' },
-  { path: '/table', title: '数据表格', group: '工具示例' },
-  { path: '/form', title: '表单示例', group: '工具示例' },
+  { path: '/table', title: '数据表格', group: '组件示例' },
+  { path: '/form', title: '表单示例', group: '组件示例' },
   { path: '/json/format', title: 'JSON 格式化', group: 'JSON 工具' },
   { path: '/json/escape', title: 'JSON 转义', group: 'JSON 工具' },
   { path: '/json/url', title: 'JSON 与 URL 参数互转', group: 'JSON 工具' },
@@ -58,7 +58,7 @@ const icons: Record<string, ReactNode> = {
 const groupConfigs: { name: string; key: string; icon: ReactNode }[] = [
   { name: '概览', key: 'overview', icon: <DashboardOutlined /> },
   { name: '内容管理', key: 'content', icon: <BookOutlined /> },
-  { name: '工具示例', key: 'components', icon: <AppstoreOutlined /> },
+  { name: '组件示例', key: 'components', icon: <AppstoreOutlined /> },
   { name: 'JSON 工具', key: 'json-tools', icon: <ToolOutlined /> },
   ...toolGroups.map((group) => ({
     name: group.name,
