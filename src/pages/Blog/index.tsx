@@ -95,7 +95,7 @@ export default function Blog() {
         </div>
         <Space wrap>
           <Select
-            style={{ width: 160 }}
+            style={{ width: 300 }}
             value={category}
             onChange={setCategory}
             options={categories.map((item) => ({ label: item, value: item }))}
