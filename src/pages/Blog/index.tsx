@@ -87,7 +87,7 @@ export default function Blog() {
       <div className="page-header">
         <div>
           <Title level={3} className="page-title">
-            博客列表
+            博客列表&nbsp; <Tag color='success'>{posts.length}</Tag>
           </Title>
           <Text className="page-desc">
             文章来自 src/posts 及其子目录的 Markdown 文件，文件夹会自动成为文章分类。
