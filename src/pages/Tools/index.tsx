@@ -8,6 +8,7 @@ import TimestampTool from './custom/TimestampTool'
 import RegexTool from './custom/RegexTool'
 import UserAgentTool from './custom/UserAgentTool'
 import HashTool from './custom/HashTool'
+import TextDiffTool from './custom/TextDiffTool'
 
 export default function Tools() {
   const { toolId } = useParams()
@@ -42,6 +43,8 @@ export default function Tools() {
       return <UserAgentTool tool={tool} />
     case 'hash':
       return <HashTool tool={tool} />
+    case 'text-diff':
+      return <TextDiffTool tool={tool} />
     default:
       return <ToolWorkbench key={tool.id} tool={tool} />
   }

@@ -38,7 +38,7 @@ export interface ToolConfig {
   inputLabel?: string
   outputLabel?: string
   /** 自定义组件标识；存在时页面渲染专属组件而非通用工作台 */
-  custom?: 'radix' | 'loan' | 'timestamp' | 'useragent' | 'regex' | 'hash'
+  custom?: 'radix' | 'loan' | 'timestamp' | 'useragent' | 'regex' | 'hash' | 'text-diff'
 }
 
 export type ToolGroup = '转换工具' | '代码工具' | '文本工具' | '计算工具' | '解析工具'
@@ -275,6 +275,15 @@ console.log(greet("World"));`,
     ],
   },
   {
+    id: 'text-diff',
+    title: '文本对比',
+    group: '文本工具',
+    description: '左右两段文本可分别勾选清理规则，再逐行对比差异，展示相似度与仅 A / 仅 B / 相同行。',
+    sample: '',
+    custom: 'text-diff',
+    actions: [],
+  },
+  {
     id: 'line-number',
     title: '行号添加与移除',
     group: '文本工具',
@@ -431,7 +440,7 @@ console.log(greet("World"));`,
   /* ========== 计算工具 ========== */
   {
     id: 'loan',
-    title: '房贷与房租计算器',
+    title: '房贷与利息计算器',
     group: '计算工具',
     description: '合并房贷 / 商业贷款 / 公积金贷款 / 租金 / 借款利息计算器。',
     sample: '',

@@ -1,0 +1,160 @@
+.diff-page .diff-textarea {
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.diff-options {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.015);
+}
+
+.diff-options-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.diff-options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 4px 10px;
+}
+
+.diff-options-grid .ant-checkbox-wrapper {
+  font-size: 12px;
+}
+
+html[data-app-theme='dark'] .diff-options {
+  border-color: #303030;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.diff-action-card {
+  margin-top: 16px;
+}
+
+.diff-hint {
+  margin-top: 10px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.diff-stats {
+  margin-top: 16px;
+}
+
+.diff-alert {
+  margin-top: 16px;
+}
+
+.diff-result-card {
+  margin-top: 16px;
+}
+
+.diff-lines {
+  max-height: 460px;
+  overflow: auto;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.015);
+}
+
+.diff-line {
+  display: flex;
+  align-items: flex-start;
+  min-height: 22px;
+  padding: 1px 10px;
+  border-left: 3px solid transparent;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.diff-line-no {
+  flex: 0 0 44px;
+  color: rgba(0, 0, 0, 0.35);
+  text-align: right;
+  padding-right: 10px;
+  user-select: none;
+}
+
+.diff-line-sign {
+  flex: 0 0 18px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.diff-line-text {
+  flex: 1 1 auto;
+}
+
+.diff-line-remove {
+  border-left-color: #ff4d4f;
+  background: rgba(255, 77, 79, 0.1);
+}
+
+.diff-line-remove .diff-line-sign {
+  color: #ff4d4f;
+}
+
+.diff-line-add {
+  border-left-color: #52c41a;
+  background: rgba(82, 196, 26, 0.1);
+}
+
+.diff-line-add .diff-line-sign {
+  color: #52c41a;
+}
+
+.diff-plain {
+  max-height: 460px;
+  margin: 0;
+  padding: 10px 12px;
+  overflow: auto;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.015);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+html[data-app-theme='dark'] .diff-lines,
+html[data-app-theme='dark'] .diff-plain {
+  border-color: #303030;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+html[data-app-theme='dark'] .diff-line-no {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+html[data-app-theme='dark'] .diff-line-remove {
+  background: rgba(255, 77, 79, 0.16);
+}
+
+html[data-app-theme='dark'] .diff-line-add {
+  background: rgba(82, 196, 26, 0.16);
+}
+
+@media (max-width: 991px) {
+  .diff-options-grid {
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  }
+
+  .diff-line-no {
+    flex-basis: 36px;
+    padding-right: 6px;
+  }
+}
