@@ -66,7 +66,6 @@ export function JsonEditor({
           readOnly={readOnly}
           spellCheck={false}
           rows={5}
-          maxLength={18}
           placeholder={placeHolder}
           style={{ minHeight }}
         />
