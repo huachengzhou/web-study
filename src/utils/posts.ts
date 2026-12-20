@@ -1,4 +1,7 @@
 import type { BlogPost } from '@/types'
+// @ts-ignore
+import { toCamelCase } from "@utils/commonUtis";
+
 
 // ** 递归匹配 posts 目录及其子目录中的 md，构建时静态打包，不依赖后端接口
 const rawFiles = import.meta.glob(
@@ -27,7 +30,7 @@ function parsePost(raw: string, path: string): BlogPost {
   const segments = relative.split('/')
   // 目录名进入 slug，保证 markdown/a.md 与 a.md 不会冲突
   const slug = segments.join('-')
-  const folderCategory = segments.length > 1 ? segments.slice(0, -1).join(' / ') : '未分类'
+  const folderCategory = segments.length > 1 ?  toCamelCase( segments.slice(segments.length-2, -1).join(' / ')) : '未分类'
   return {
     slug,
     category: field('category') || folderCategory,

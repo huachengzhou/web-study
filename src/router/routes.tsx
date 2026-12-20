@@ -26,9 +26,9 @@ import { calcGroups, calcTools } from '@/financeMath/registry'
 
 export const routeMeta: RouteMeta[] = [
   { path: '/dashboard', title: '仪表盘', group: '概览' },
-  { path: '/blog', title: '博客列表', group: '内容管理' },
-  { path: '/blog/:slug', title: '文章详情', group: '内容管理', hideInMenu: true },
-  { path: '/markdown', title: 'Markdown 演示', group: '内容管理' },
+  { path: '/blog', title: '博客列表', group: '文章管理' },
+  { path: '/blog/:slug', title: '文章详情', group: '文章管理', hideInMenu: true },
+  { path: '/markdown', title: 'Markdown 演示', group: '文章管理' },
   { path: '/table', title: '数据表格', group: '组件示例' },
   { path: '/form', title: '表单示例', group: '组件示例' },
   { path: '/json/format', title: 'JSON 格式化', group: 'JSON 工具' },
@@ -99,7 +99,7 @@ const financeMathMenu: MenuProps['items'] = [
  */
 const groupConfigs: { name: string; key: string; icon: ReactNode }[] = [
   { name: '概览', key: 'overview', icon: <DashboardOutlined /> },
-  { name: '内容管理', key: 'content', icon: <BookOutlined /> },
+  { name: '文章管理', key: 'content', icon: <BookOutlined /> },
   { name: '组件示例', key: 'components', icon: <AppstoreOutlined /> },
   { name: 'JSON 工具', key: 'json-tools', icon: <ToolOutlined /> },
   ...toolGroups.map((group) => ({
@@ -139,7 +139,7 @@ export const submenuRootKeys = [
 
 /**
  * 根据当前路径找到需要展开的菜单 key 列表（支持三级：大菜单 + 二级分组）。
- * 文章详情归入「内容管理」。
+ * 文章详情归入「文章管理」。
  */
 export function getGroupKeysByPath(pathname: string): string[] {
   if (pathname.startsWith('/finance/')) {
