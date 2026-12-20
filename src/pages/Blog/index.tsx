@@ -204,8 +204,7 @@ export default function Blog() {
                             hoverable
                             title={post.title}
                             onClick={() => navigate(`/blog/${post.slug}`)}
-                            extra={<Text type="secondary">{post.date}</Text>}
-                        >
+                            extra={<Text type="secondary">{post.date}</Text>}>
                             <Paragraph type="secondary" ellipsis={{rows: 3}}>
                                 {post.summary}
                             </Paragraph>
