@@ -49,6 +49,14 @@
   margin-top: 16px;
 }
 
+.blog-category-select{
+
+}
+
+.blog-category-dropdown{
+
+}
+
 @media (max-width: 640px) {
   .featured-inner {
     flex-direction: column;

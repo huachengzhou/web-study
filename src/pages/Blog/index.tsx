@@ -113,7 +113,7 @@ export default function Blog() {
             setVisibleCount((count) => Math.min(count + PAGE_SIZE, filtered.length))
             setLoadingMore(false)
         }, BATCH_DELAY)
-    }, [loadingMore, hasMore, filtered.length])
+    }, [loadingMore, filtered.length])
 
     // 滚动到底部哨兵时自动加载下一批
     useEffect(() => {
