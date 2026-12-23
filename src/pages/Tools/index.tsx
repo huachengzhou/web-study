@@ -9,6 +9,7 @@ import RegexTool from './custom/RegexTool'
 import UserAgentTool from './custom/UserAgentTool'
 import HashTool from './custom/HashTool'
 import TextDiffTool from './custom/TextDiffTool'
+import HttpRequestTool from './custom/HttpRequestTool'
 
 export default function Tools() {
   const { toolId } = useParams()
@@ -30,21 +31,28 @@ export default function Tools() {
     )
   }
 
+  // key 保证在不同工具间切换时，自定义组件重新初始化，避免草稿状态串用
   switch (tool.custom) {
     case 'radix':
-      return <RadixTool tool={tool} />
+      return <RadixTool key={tool.id} tool={tool} />
     case 'loan':
-      return <LoanTool tool={tool} />
+      return <LoanTool key={tool.id} tool={tool} />
     case 'timestamp':
-      return <TimestampTool tool={tool} />
+      return <TimestampTool key={tool.id} tool={tool} />
     case 'regex':
-      return <RegexTool tool={tool} />
+      return <RegexTool key={tool.id} tool={tool} />
     case 'useragent':
-      return <UserAgentTool tool={tool} />
+      return <UserAgentTool key={tool.id} tool={tool} />
     case 'hash':
-      return <HashTool tool={tool} />
+      return <HashTool key={tool.id} tool={tool} />
     case 'text-diff':
-      return <TextDiffTool tool={tool} />
+      return <TextDiffTool key={tool.id} tool={tool} />
+    case 'http-request':
+      return <HttpRequestTool key={tool.id} tool={tool} />
+    case 'http-get':
+      return <HttpRequestTool key={tool.id} tool={tool} variant="get" />
+    case 'http-post':
+      return <HttpRequestTool key={tool.id} tool={tool} variant="post" />
     default:
       return <ToolWorkbench key={tool.id} tool={tool} />
   }

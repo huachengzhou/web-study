@@ -1,5 +1,6 @@
 import { createElement, type ReactNode } from 'react'
 import {
+  ApiOutlined,
   CalculatorOutlined,
   CodeOutlined,
   ExperimentOutlined,
@@ -38,10 +39,10 @@ export interface ToolConfig {
   inputLabel?: string
   outputLabel?: string
   /** 自定义组件标识；存在时页面渲染专属组件而非通用工作台 */
-  custom?: 'radix' | 'loan' | 'timestamp' | 'useragent' | 'regex' | 'hash' | 'text-diff'
+  custom?: 'radix' | 'loan' | 'timestamp' | 'useragent' | 'regex' | 'hash' | 'text-diff' | 'http-request' | 'http-get' | 'http-post'
 }
 
-export type ToolGroup = '转换工具' | '代码工具' | '文本工具' | '计算工具' | '解析工具'
+export type ToolGroup = '转换工具' | '代码工具' | '文本工具' | '计算工具' | '解析工具' | '接口调试'
 
 export interface ToolGroupConfig {
   name: ToolGroup
@@ -56,6 +57,7 @@ export const toolGroups: ToolGroupConfig[] = [
   { name: '文本工具', key: 'text-tools', icon: createElement(FileTextOutlined), description: '去重、清理、提取与批量处理' },
   { name: '计算工具', key: 'calc-tools', icon: createElement(CalculatorOutlined), description: '贷款、时间、Hash 等计算' },
   { name: '解析工具', key: 'parse-tools', icon: createElement(ExperimentOutlined), description: '正则与 UserAgent 解析' },
+  { name: '接口调试', key: 'api-tools', icon: createElement(ApiOutlined), description: 'HTTP 请求调试与接口测试' },
 ]
 
 const sampleCamel = `private String out_trade no;
@@ -483,6 +485,35 @@ console.log(greet("World"));`,
     description: '解析浏览器、版本、系统平台与内核。',
     sample: '',
     custom: 'useragent',
+    actions: [],
+  },
+
+  /* ========== 接口调试 ========== */
+  {
+    id: 'http-request',
+    title: 'HTTP 请求工具',
+    group: '接口调试',
+    description: 'Postman 风格的接口调试：Method / URL / Params / Headers / Body / Auth，含响应查看、历史记录、环境变量与 cURL / fetch 代码生成。',
+    sample: '',
+    custom: 'http-request',
+    actions: [],
+  },
+  {
+    id: 'http-get',
+    title: 'GET 请求调试',
+    group: '接口调试',
+    description: '固定 GET 方法，参数默认以 URL 查询串（?key=value）传递；支持 Headers、Auth、响应查看与历史记录。',
+    sample: '',
+    custom: 'http-get',
+    actions: [],
+  },
+  {
+    id: 'http-post',
+    title: 'POST 请求调试',
+    group: '接口调试',
+    description: '固定 POST 方法，参数默认放在请求 Body（form-data）中传递，可切换 JSON / x-www-form-urlencoded / binary。',
+    sample: '',
+    custom: 'http-post',
     actions: [],
   },
 ]

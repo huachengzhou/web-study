@@ -25,6 +25,7 @@
 - 示例页面：仪表盘、数据表格、表单、Markdown 演示、博客列表 / 详情、关于
 - **JSON 工具**子菜单：JSON 格式化 / 校验 / 修复 / 压缩 / 键排序 / 转义，JSON 转义与 Unicode 互转，JSON 与 URL 参数互转，JSON 生成 C# 实体类
 - **转换 / 代码 / 文本 / 计算 / 解析**五个工具子菜单（配置驱动，与 JSON 工具同一形态）：命名互转、HTML/JS、Unicode、大小写、数字金额、进制、YAML/JSON/Properties；JS/CSS/SQL/XML 美化压缩；文本去重、行号、脱敏、提取、替换、随机生成；房贷、时间戳、Hash；正则与 UserAgent 解析。截图中的广告位 / 评论区 / 站点推广未实现，重复功能已合并
+- **接口调试**（3 个工具，Postman 风格）：`HTTP 请求工具`（Method / URL / Params / Headers / Body（none、form-data、x-www-form-urlencoded、raw、binary）/ Auth（Bearer、Basic））、`GET 请求调试`（固定 GET，参数默认走 URL 查询串）、`POST 请求调试`（固定 POST，参数默认走 Body 表单，可切 JSON 等格式）；均支持超时与取消、响应状态/耗时/体积、JSON 格式化与复制下载、响应头与 Cookies、cURL / fetch 代码生成、请求历史与 `{{变量}}`；浏览器直连受 CORS 限制，可按需配置代理前缀
 - **所有示例数据在运行时随机生成**，刷新或点击「刷新数据」会变化，没有写死
 - 博客文章以 `.md` 文件形式存放于 `src/posts/`（支持任意层级子目录），构建期静态打包，解析 frontmatter；文件夹自动成为分类
 - 博客列表**分批加载**：首屏只渲染 `PAGE_SIZE`（默认 4）篇，滚动到底部自动加载下一批（带过渡动画），也可点「加载更多」；搜索 / 分类切换后重置到第一批。文章很多时不会一次性渲染全部卡片（参数见 `src/pages/Blog/index.tsx` 顶部）
@@ -58,7 +59,7 @@ react-static-template/
 │   │   ├── JsonUrl/            # JSON 与 URL 参数互转
 │   │   ├── JsonEntity/         # 生成 C# 实体类
 │   │   ├── JsonTools/          # JSON 工具页共用样式
-│   │   ├── Tools/              # 转换 / 代码 / 文本 / 计算 / 解析工具入口
+│   │   ├── Tools/              # 转换 / 代码 / 文本 / 计算 / 解析 / 接口调试工具入口
 │   │   │   └── custom/         # 进制、贷款、时间戳、正则、UA、Hash 专属页
 │   │   ├── About/              # 技术栈、设计思路、使用说明
 │   │   └── index.css
@@ -77,6 +78,7 @@ react-static-template/
 │   │   └── slices/appSlice.ts  # UI 状态与标签页逻辑
 │   ├── tools/                  # 通用工具：纯函数 + 菜单/按钮注册表
 │   │   ├── functions.ts        # 各类转换函数（输入输出均为字符串）
+│   │   ├── httpRequest.ts      # HTTP 请求构造、变量替换、代码生成纯函数
 │   │   └── registry.ts         # 分组、路径、示例、按钮、选项的唯一数据源
 │   ├── types/index.ts
 │   ├── utils/

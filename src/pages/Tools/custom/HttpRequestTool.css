@@ -1,0 +1,397 @@
+.http-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.http-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.http-toolbar-desc {
+  font-size: 12px;
+}
+
+.http-sidebar-toggle {
+  display: none;
+}
+
+.http-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.http-sidebar {
+  flex: 0 0 270px;
+  width: 270px;
+}
+
+.http-sidebar-card {
+  position: sticky;
+  top: 12px;
+}
+
+.http-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 请求地址栏 */
+.http-url-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.http-method-select {
+  width: 118px;
+  flex: 0 0 118px;
+}
+
+.http-locked-method {
+  flex: 0 0 118px;
+  width: 118px;
+  display: flex;
+  align-items: center;
+}
+
+.http-locked-method .ant-tag {
+  margin: 0;
+  padding: 2px 12px;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 24px;
+}
+
+.http-method-select .ant-select-selector {
+  font-weight: 700;
+}
+
+.http-method-get { color: #1677ff; }
+.http-method-post { color: #52c41a; }
+.http-method-put { color: #fa8c16; }
+.http-method-patch { color: #722ed1; }
+.http-method-delete { color: #ff4d4f; }
+.http-method-options { color: #13c2c2; }
+
+.http-url-input {
+  flex: 1 1 auto;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 13px;
+}
+
+.http-url-tip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+/* 键值对编辑器 */
+.http-kv {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.http-kv-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.http-kv-row .ant-checkbox-wrapper {
+  flex: 0 0 auto;
+}
+
+.http-kv-row .ant-input {
+  flex: 1 1 0;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12.5px;
+}
+
+.http-kv .ant-btn-dashed {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+.http-req-tabs .ant-tabs-nav,
+.http-response-card .ant-tabs-nav {
+  margin-bottom: 12px;
+}
+
+.http-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.http-bulk-editor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.http-bulk-editor .ant-input-affix-wrapper,
+.http-bulk-editor textarea {
+  width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+}
+
+.http-body-content {
+  margin-top: 12px;
+}
+
+.http-body-textarea {
+  margin-top: 8px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.http-auth {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.http-advanced {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+  font-size: 12px;
+}
+
+.http-final-url {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.http-final-url .ant-typography-code {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 侧栏列表 */
+.http-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.http-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 560px;
+  overflow: auto;
+}
+
+.http-list-item {
+  padding: 8px 10px;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.http-list-item:hover {
+  border-color: #91caff;
+  background: rgba(22, 119, 255, 0.04);
+}
+
+.http-list-title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.http-list-url {
+  margin-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11.5px;
+  opacity: 0.8;
+}
+
+.http-list-desc {
+  margin-top: 3px;
+  font-size: 11px;
+  opacity: 0.6;
+  line-height: 1.5;
+}
+
+.http-hint {
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+/* 响应区 */
+.http-response-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.http-response-url {
+  max-width: 260px;
+}
+
+.http-code-block {
+  max-height: 480px;
+  margin: 0;
+  padding: 12px 14px;
+  overflow: auto;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.02);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.http-error,
+.http-cors-note {
+  font-size: 12px;
+}
+
+/* 当前页面使用说明 */
+.http-guide-card .ant-card-head-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.http-guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.http-guide-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.http-guide-index {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #e6f4ff;
+  color: #1677ff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.http-guide-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.http-guide-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 2px;
+}
+
+.http-guide-tag {
+  margin-inline-end: 0;
+  font-size: 11px;
+  line-height: 18px;
+  padding: 0 6px;
+}
+
+.http-guide-detail {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+html[data-app-theme='dark'] .http-guide-index {
+  background: rgba(23, 125, 220, 0.2);
+  color: #69b1ff;
+}
+
+html[data-app-theme='dark'] .http-advanced,
+html[data-app-theme='dark'] .http-code-block {
+  border-color: #303030;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+html[data-app-theme='dark'] .http-list-item {
+  border-color: #303030;
+}
+
+html[data-app-theme='dark'] .http-list-item:hover {
+  border-color: #177ddc;
+  background: rgba(23, 125, 220, 0.1);
+}
+
+@media (max-width: 991px) {
+  .http-sidebar-toggle {
+    display: inline-flex;
+  }
+
+  .http-layout {
+    flex-direction: column;
+  }
+
+  .http-sidebar {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .http-sidebar-card {
+    position: static;
+  }
+
+  .http-url-bar {
+    flex-wrap: wrap;
+  }
+
+  .http-url-input {
+    flex: 1 1 220px;
+  }
+}
