@@ -26,7 +26,7 @@ import { calcGroups, calcTools } from '@/financeMath/registry'
 
 export const routeMeta: RouteMeta[] = [
   { path: '/dashboard', title: '仪表盘', group: '概览' },
-  { path: '/blog', title: '博客列表', group: '文章管理' },
+  { path: '/blog', title: '文章列表', group: '文章管理' },
   { path: '/blog/:slug', title: '文章详情', group: '文章管理', hideInMenu: true },
   { path: '/markdown', title: 'Markdown 演示', group: '文章管理' },
   { path: '/table', title: '数据表格', group: '组件示例' },

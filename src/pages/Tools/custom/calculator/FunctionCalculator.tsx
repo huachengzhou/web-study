@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   CopyOutlined,
+  FullscreenExitOutlined,
+  FullscreenOutlined,
   LeftOutlined,
   ReloadOutlined,
   RightOutlined,
@@ -724,7 +726,33 @@ export default function FunctionCalculator() {
     const [visibleExamples, setVisibleExamples] = useState<string[]>(EXAMPLES.slice(0, 4))
     const [history, setHistory] = useState<FunctionHistoryItem[]>([])
     const [copied, setCopied] = useState(false)
+    const [nativeFull, setNativeFull] = useState(false)
+    const [pseudoFull, setPseudoFull] = useState(false)
     const trackRef = useRef<HTMLDivElement | null>(null)
+    const pageRef = useRef<HTMLDivElement | null>(null)
+
+    useEffect(() => {
+        const onFullChange = () => setNativeFull(document.fullscreenElement === pageRef.current)
+        document.addEventListener('fullscreenchange', onFullChange)
+        return () => document.removeEventListener('fullscreenchange', onFullChange)
+    }, [])
+
+    const toggleFullscreen = async () => {
+        const el = pageRef.current
+        if (!el) return
+        if (nativeFull || pseudoFull) {
+            if (document.fullscreenElement === el) await document.exitFullscreen().catch(() => {})
+            setNativeFull(false)
+            setPseudoFull(false)
+            return
+        }
+        try {
+            if (!el.requestFullscreen) throw new Error('Fullscreen API unavailable')
+            await el.requestFullscreen()
+        } catch {
+            setPseudoFull(true)
+        }
+    }
 
     const result = useMemo(() => fcEvaluate(expression, angleMode), [expression, angleMode])
     const valid = Number.isFinite(result)
@@ -839,7 +867,7 @@ export default function FunctionCalculator() {
     })
 
     return (
-        <div className="fc-page">
+        <div ref={pageRef} className={`fc-page${pseudoFull ? ' is-pseudo-fullscreen' : ''}`}>
             <div className="fc-examples">
                 <button type="button" className="fc-examples-roll" title="随机换一个示例" onClick={rollExamples}>
                     <ReloadOutlined /> 试试：
@@ -849,6 +877,15 @@ export default function FunctionCalculator() {
                         {example}
                     </button>
                 ))}
+                <button
+                    type="button"
+                    className="fc-fullscreen-btn"
+                    title={nativeFull || pseudoFull ? '退出全屏' : '全屏'}
+                    aria-label={nativeFull || pseudoFull ? '退出全屏' : '全屏'}
+                    onClick={() => void toggleFullscreen()}
+                >
+                    {nativeFull || pseudoFull ? <FullscreenExitOutlined /> : <FullscreenOutlined />}
+                </button>
             </div>
 
             <div className="fc-grid">

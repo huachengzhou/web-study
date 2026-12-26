@@ -254,7 +254,7 @@ export default function StandardScientificPanel({ mode, memory, onMemory, onComm
                 {memory !== 0 && <span className="ac-memory-value">记忆：{acFormatResult(memory, scientificView)}</span>}
             </div>
 
-            <div className={`ac-keypad${isSci ? ' ac-keypad--sci' : ''}`}>
+            <div className={`ac-keypad${isSci ? ' ac-keypad--sci' : ' ac-keypad--std'}`}>
                 {isSci && (
                     <div className="ac-keypad-fn">
                         {sciKeys.map((key, idx) => (

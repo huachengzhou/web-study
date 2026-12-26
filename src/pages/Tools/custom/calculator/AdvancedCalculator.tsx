@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   DeleteOutlined,
+  FullscreenExitOutlined,
+  FullscreenOutlined,
   HistoryOutlined,
   MenuOutlined,
   ScheduleOutlined,
@@ -46,6 +48,32 @@ export default function AdvancedCalculator() {
     )
     const [sideOpen, setSideOpen] = useState(true)
     const [hint, setHint] = useState('')
+    const [nativeFull, setNativeFull] = useState(false)
+    const [pseudoFull, setPseudoFull] = useState(false)
+    const windowRef = useRef<HTMLDivElement>(null)
+
+    useEffect(() => {
+        const onFullChange = () => setNativeFull(document.fullscreenElement === windowRef.current)
+        document.addEventListener('fullscreenchange', onFullChange)
+        return () => document.removeEventListener('fullscreenchange', onFullChange)
+    }, [])
+
+    const toggleFullscreen = async () => {
+        const el = windowRef.current
+        if (!el) return
+        if (nativeFull || pseudoFull) {
+            if (document.fullscreenElement === el) await document.exitFullscreen().catch(() => {})
+            setNativeFull(false)
+            setPseudoFull(false)
+            return
+        }
+        try {
+            if (!el.requestFullscreen) throw new Error('Fullscreen API unavailable')
+            await el.requestFullscreen()
+        } catch {
+            setPseudoFull(true)
+        }
+    }
 
     const addHistory = (expression: string, result: string) => {
         const now = new Date()
@@ -84,7 +112,7 @@ export default function AdvancedCalculator() {
     }
 
     return (
-        <div className="ac-window">
+        <div ref={windowRef} className={`ac-window${pseudoFull ? ' is-pseudo-fullscreen' : ''}`}>
             <div className="ac-titlebar">
                 <button type="button" className="ac-icon-btn" title="切换侧边栏" onClick={() => setSideOpen((v) => !v)}>
                     <MenuOutlined />
@@ -96,6 +124,15 @@ export default function AdvancedCalculator() {
                     </button>
                     <button type="button" className={`ac-tab-link${rightPanel === 'memory' ? ' is-active' : ''}`} onClick={() => openPanel('memory')}>
                         记忆
+                    </button>
+                    <button
+                        type="button"
+                        className="ac-fullscreen-btn"
+                        title={nativeFull || pseudoFull ? '退出全屏' : '全屏'}
+                        aria-label={nativeFull || pseudoFull ? '退出全屏' : '全屏'}
+                        onClick={() => void toggleFullscreen()}
+                    >
+                        {nativeFull || pseudoFull ? <FullscreenExitOutlined /> : <FullscreenOutlined />}
                     </button>
                 </div>
             </div>

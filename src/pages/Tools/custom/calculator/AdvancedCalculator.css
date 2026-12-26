@@ -59,6 +59,25 @@
   color: #000;
 }
 
+.ac-fullscreen-btn {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: #444;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ac-fullscreen-btn:hover {
+  background: #d9d9d9;
+  color: #000;
+}
+
 .ac-tab-link.is-active {
   color: #000;
   border-bottom-color: #0078d4;
@@ -443,8 +462,23 @@ html[data-app-theme='dark'] .ac-history-item {
   flex-direction: column;
 }
 
+/* 标准模式：显示区、记忆行与 4×5 键盘同宽居中，避免键盘被挤进 grid 单列 */
+.ac-calc-body:not(.ac-calc-body--sci) {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
 .ac-calc-body--sci .ac-display-area {
   min-height: 96px;
+}
+
+.ac-keypad--std {
+  display: block;
+}
+
+.ac-keypad--std .ac-keypad-std {
+  width: 100%;
 }
 
 .ac-sci-toolbar {
@@ -1133,4 +1167,54 @@ html[data-app-theme='dark'] .ac-prog-bases strong,
 html[data-app-theme='dark'] .ac-graph-sample-row,
 html[data-app-theme='dark'] .ac-conv-rate {
   color: #d9d9d9;
+}
+
+.ac-window:fullscreen,
+.ac-window.is-pseudo-fullscreen {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+}
+
+.ac-window.is-pseudo-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+}
+
+.ac-window:fullscreen .ac-body,
+.ac-window.is-pseudo-fullscreen .ac-body {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.ac-window:fullscreen .ac-keypad-std,
+.ac-window.is-pseudo-fullscreen .ac-keypad-std,
+.ac-window:fullscreen .ac-keypad-fn,
+.ac-window.is-pseudo-fullscreen .ac-keypad-fn {
+  grid-auto-rows: minmax(76px, 1fr);
+}
+
+.ac-window:fullscreen .ac-key,
+.ac-window.is-pseudo-fullscreen .ac-key {
+  height: auto;
+  min-height: 72px;
+}
+
+.ac-window:fullscreen .ac-calc-body:not(.ac-calc-body--sci),
+.ac-window.is-pseudo-fullscreen .ac-calc-body:not(.ac-calc-body--sci) {
+  max-width: 680px;
+}
+
+html[data-app-theme='dark'] .ac-fullscreen-btn {
+  color: #d9d9d9;
+}
+
+html[data-app-theme='dark'] .ac-fullscreen-btn:hover {
+  background: #3a3a3a;
+  color: #fff;
 }

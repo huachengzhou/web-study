@@ -1,145 +1,472 @@
-.nc-calc {
-  position: relative;
+.okcalc-page {
   width: 100%;
-  max-width: 460px;
-  padding: 18px;
-  border: 1px solid #bdbdbd;
-  border-radius: 10px;
-  overflow: hidden;
-  background: linear-gradient(135deg, #ececec 0%, #e0e0e0 48%, #d2d2d2 100%);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-}
-
-.nc-calc::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(125deg, transparent 0%, transparent 42%, rgba(255, 255, 255, 0.28) 42.2%, rgba(255, 255, 255, 0.14) 100%);
-}
-
-.nc-display {
-  position: relative;
-  height: 92px;
-  margin-bottom: 16px;
-  padding: 10px 16px;
+  max-width: 840px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  border: 1px solid #c9c9b6;
-  border-radius: 7px;
-  background: #ffffe8;
-  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.04);
+  align-items: center;
+  gap: 20px;
 }
 
-.nc-display-meta {
+.okcalc-widget {
+  width: 100%;
+  max-width: 700px;
+  position: relative;
+  border: 1px solid #c8ced6;
+  box-shadow: 0 4px 18px rgba(35, 45, 65, 0.12);
+  background: #f0f1f3;
+  user-select: none;
+}
+
+.okcalc-header {
+  height: 36px;
+  padding: 0 8px 0 14px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 18px;
-  font-size: 12px;
-  color: #8c8c78;
+  justify-content: space-between;
+  background: linear-gradient(180deg, #5b626d 0%, #464c56 100%);
+  color: #e2e6ec;
 }
 
-.nc-memory-flag {
-  display: inline-block;
-  padding: 0 5px;
-  border-radius: 3px;
-  background: #8d7052;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.nc-expression {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.nc-display-value {
-  text-align: right;
-  font-size: 40px;
-  line-height: 1.1;
-  font-weight: 400;
-  color: #333333;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.nc-display-value--error {
-  font-size: 28px;
-  color: #cf1322;
-}
-
-.nc-keys {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
-
-.nc-key {
-  height: 62px;
-  border: 1px solid #b3b3b3;
-  border-radius: 7px;
-  background: linear-gradient(180deg, #fafafa 0%, #ececec 52%, #dcdcdc 100%);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 1px 2px rgba(0, 0, 0, 0.12);
-  color: #4a4a4a;
-  font-size: 18px;
-  cursor: pointer;
-  transition: filter 0.12s ease, transform 0.06s ease;
-}
-
-.nc-key:hover {
-  filter: brightness(1.04);
-}
-
-.nc-key:active {
-  transform: translateY(1px);
-  filter: brightness(0.96);
-}
-
-.nc-key--num {
-  font-size: 20px;
-  color: #3a3a3a;
-}
-
-.nc-key--action {
-  border-color: #b15a19;
-  background: linear-gradient(180deg, #f39a48 0%, #e57b25 52%, #c95d0c 100%);
-  color: #fff;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
-  font-size: 17px;
-}
-
-.nc-key--op {
-  border-color: #634a35;
-  background: linear-gradient(180deg, #8d7054 0%, #785b41 52%, #5b432e 100%);
-  color: #fff;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+.okcalc-brand {
   font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  line-height: 1;
 }
 
-.nc-key--eq {
-  border-color: #222222;
-  background: linear-gradient(180deg, #4e4e4e 0%, #343434 52%, #1c1c1c 100%);
+.okcalc-brand-ok {
+  color: #38bdf8;
+}
+
+.okcalc-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.okcalc-menu-btn,
+.okcalc-fullscreen-btn {
+  width: 32px;
+  height: 30px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: #e2e6ec;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.okcalc-fullscreen-btn {
+  font-size: 15px;
+}
+
+.okcalc-menu-btn:hover,
+.okcalc-menu-btn.is-open,
+.okcalc-fullscreen-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.okcalc-nav {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  padding: 8px;
+  background: rgba(70, 76, 86, 0.96);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.okcalc-nav-inner {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 12px;
+  padding: 6px 8px;
+  background: #4b515b;
+  border: 1px solid #bfc5ce;
+}
+
+.okcalc-nav ul {
+  flex: 1 1 0;
+  margin: 0;
+  padding: 8px 14px;
+  list-style: none;
+}
+
+.okcalc-nav li {
+  margin: 2px 0;
+}
+
+.okcalc-nav button {
+  border: 0;
+  padding: 3px 0;
+  background: transparent;
+  color: #f0f3f7;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.okcalc-nav button:hover {
+  color: #5cc8ff;
+  text-decoration: underline;
+}
+
+.okcalc-nav .okcalc-nav-main {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.okcalc-nav .okcalc-nav-sub {
+  padding-left: 8px;
+  color: #d6dce5;
+}
+
+.okcalc-screen {
+  height: 118px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  background: #36404f;
   color: #fff;
-  font-size: 22px;
 }
 
-@media (max-width: 520px) {
-  .nc-calc {
-    padding: 12px;
+.okcalc-screen-result {
+  max-width: 100%;
+  font-size: 36px;
+  line-height: 1.15;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.okcalc-input-row {
+  height: 40px;
+  padding: 0 10px 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border-top: 1px solid #cfd4dc;
+  border-bottom: 1px solid #cfd4dc;
+}
+
+.okcalc-last-expr {
+  flex: 0 1 auto;
+  max-width: 45%;
+  font-size: 11px;
+  color: #9aa3b0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.okcalc-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #1e2530;
+  font-size: 18px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.okcalc-keys {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-rows: 46px;
+  gap: 3px;
+  padding: 4px;
+  background: #eef0f2;
+}
+
+.okcalc-key {
+  position: relative;
+  min-width: 0;
+  border: 1px solid #c7ccd3;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f5f7 55%, #e5e8ec 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 1px rgba(0, 0, 0, 0.06);
+  color: #2d333c;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 0 2px;
+  transition: background 0.08s ease;
+}
+
+.okcalc-key:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #eaf0f8 55%, #dbe6f4 100%);
+}
+
+.okcalc-key:active {
+  background: #dfe4eb;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.okcalc-key-main {
+  display: block;
+  line-height: 1;
+}
+
+.okcalc-key--num {
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.okcalc-key--op {
+  color: #1c5fa8;
+  font-size: 19px;
+}
+
+.okcalc-key--fn {
+  color: #3c424c;
+  font-size: 14px;
+}
+
+.okcalc-key--eq {
+  border-color: #a9b7c9;
+  background: linear-gradient(180deg, #f5f8fc 0%, #dfe8f4 55%, #cbd9ec 100%);
+  color: #20548f;
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.okcalc-key-sec {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 9px;
+  line-height: 1;
+  color: #4b86c4;
+  cursor: pointer;
+}
+
+.okcalc-key-sec:hover {
+  color: #1558a8;
+  text-decoration: underline;
+}
+
+.okcalc-footnote {
+  padding: 3px 0 5px 6px;
+  font-size: 10px;
+  color: #8c94a0;
+}
+
+.okcalc-article {
+  width: 100%;
+  color: #24292f;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.okcalc-article h1 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.okcalc-article h2 {
+  margin: 22px 0 12px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.okcalc-article p {
+  margin: 0 0 12px;
+}
+
+.okcalc-link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #1677ff;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.okcalc-link:hover {
+  text-decoration: underline;
+}
+
+.okcalc-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e3e6ea;
+}
+
+.okcalc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.okcalc-table th,
+.okcalc-table td {
+  padding: 9px 12px;
+  border: 1px solid #e3e6ea;
+  text-align: left;
+  vertical-align: top;
+}
+
+.okcalc-table th {
+  background: #f6f8fa;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.okcalc-guide-keys {
+  width: 36%;
+  min-width: 210px;
+}
+
+.okcalc-guide-keys em,
+.okcalc-guide-example-key {
+  display: inline-block;
+  margin: 1px 2px 1px 0;
+  padding: 0 5px;
+  border: 1px solid #d8dde3;
+  border-radius: 3px;
+  background: #f6f7f9;
+  color: #2d333c;
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.okcalc-guide-example {
+  margin-top: 6px;
+}
+
+.okcalc-guide-example-key {
+  border-color: #c8d6e8;
+  background: #eef4fc;
+  color: #1b5ca8;
+}
+
+.okcalc-try-btn {
+  margin-left: 8px;
+  border: 0;
+  padding: 0 4px;
+  background: transparent;
+  color: #1677ff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.okcalc-try-btn:hover {
+  text-decoration: underline;
+}
+
+html[data-app-theme='dark'] .okcalc-article {
+  color: #d9dde3;
+}
+
+html[data-app-theme='dark'] .okcalc-table th {
+  background: #22252a;
+  color: #e2e6ec;
+}
+
+html[data-app-theme='dark'] .okcalc-table th,
+html[data-app-theme='dark'] .okcalc-table td,
+html[data-app-theme='dark'] .okcalc-table-wrap {
+  border-color: #383d45;
+}
+
+html[data-app-theme='dark'] .okcalc-guide-keys em,
+html[data-app-theme='dark'] .okcalc-guide-example-key {
+  background: #2b3038;
+  border-color: #464d58;
+  color: #e0e5ec;
+}
+
+html[data-app-theme='dark'] .okcalc-guide-example-key {
+  background: #23344a;
+  border-color: #3d5a80;
+  color: #8ec5ff;
+}
+
+.okcalc-widget:fullscreen,
+.okcalc-widget.is-pseudo-fullscreen {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+}
+
+.okcalc-widget.is-pseudo-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+}
+
+.okcalc-widget:fullscreen .okcalc-nav-inner,
+.okcalc-widget.is-pseudo-fullscreen .okcalc-nav-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.okcalc-widget:fullscreen .okcalc-screen,
+.okcalc-widget.is-pseudo-fullscreen .okcalc-screen {
+  flex: 0 0 26vh;
+  height: auto;
+}
+
+.okcalc-widget:fullscreen .okcalc-screen-result,
+.okcalc-widget.is-pseudo-fullscreen .okcalc-screen-result {
+  font-size: clamp(36px, 5vw, 72px);
+}
+
+.okcalc-widget:fullscreen .okcalc-keys,
+.okcalc-widget.is-pseudo-fullscreen .okcalc-keys {
+  flex: 1 1 auto;
+  grid-auto-rows: minmax(62px, 1fr);
+}
+
+.okcalc-widget:fullscreen .okcalc-key--num,
+.okcalc-widget.is-pseudo-fullscreen .okcalc-key--num {
+  font-size: 24px;
+}
+
+.okcalc-widget:fullscreen .okcalc-key--eq,
+.okcalc-widget.is-pseudo-fullscreen .okcalc-key--eq {
+  font-size: 44px;
+}
+
+@media (max-width: 720px) {
+  .okcalc-keys {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-auto-rows: 40px;
+    gap: 2px;
   }
 
-  .nc-key {
-    height: 54px;
+  .okcalc-key--num {
     font-size: 16px;
   }
 
-  .nc-display-value {
-    font-size: 34px;
+  .okcalc-key--fn {
+    font-size: 12px;
+  }
+
+  .okcalc-key--eq {
+    font-size: 24px;
+  }
+
+  .okcalc-screen {
+    height: 96px;
+  }
+
+  .okcalc-screen-result {
+    font-size: 28px;
   }
 }
