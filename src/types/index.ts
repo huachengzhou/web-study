@@ -2,6 +2,8 @@ export interface TabItem {
   key: string
   title: string
   closable: boolean
+  /** 最近访问序号，用于只保留最近打开的标签 */
+  lastUsed?: number
 }
 
 export interface UserRecord {

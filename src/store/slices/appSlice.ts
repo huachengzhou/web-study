@@ -14,6 +14,11 @@ interface AppState {
   activeTab: string
 }
 
+/** 点击页面形成的可关闭标签最多保留最近 4 个，其余自动关闭 */
+const MAX_RECENT_TABS = 4
+
+let tabVisitSeq = 0
+
 const initialState: AppState = {
   siderCollapsed: false,
   themeMode: 'light',
@@ -21,8 +26,22 @@ const initialState: AppState = {
   primaryColor: '#1677ff',
   showTabs: true,
   settingsOpen: false,
-  tabs: [{ key: '/dashboard', title: '仪表盘', closable: false }],
+  tabs: [{ key: '/dashboard', title: '仪表盘', closable: false, lastUsed: 0 }],
   activeTab: '/dashboard',
+}
+
+/** 按最近使用序号保留可关闭标签，固定标签（如仪表盘）始终保留，原有顺序不变 */
+function trimRecentTabs(tabs: TabItem[]): TabItem[] {
+  const closable = tabs.filter((tab) => tab.closable)
+  if (closable.length <= MAX_RECENT_TABS) return tabs
+  const keep = new Set(
+    closable
+      .slice()
+      .sort((a, b) => (b.lastUsed ?? 0) - (a.lastUsed ?? 0))
+      .slice(0, MAX_RECENT_TABS)
+      .map((tab) => tab.key),
+  )
+  return tabs.filter((tab) => !tab.closable || keep.has(tab.key))
 }
 
 const appSlice = createSlice({
@@ -51,10 +70,16 @@ const appSlice = createSlice({
       state.settingsOpen = action.payload
     },
     addTab(state, action: PayloadAction<TabItem>) {
-      if (!state.tabs.some((tab) => tab.key === action.payload.key)) {
-        state.tabs.push(action.payload)
+      const seq = ++tabVisitSeq
+      const existing = state.tabs.find((tab) => tab.key === action.payload.key)
+      if (existing) {
+        existing.lastUsed = seq
+        existing.title = action.payload.title
+      } else {
+        state.tabs.push({ ...action.payload, lastUsed: seq })
       }
       state.activeTab = action.payload.key
+      state.tabs = trimRecentTabs(state.tabs)
     },
     removeTab(state, action: PayloadAction<string>) {
       const index = state.tabs.findIndex((tab) => tab.key === action.payload)
@@ -66,9 +91,10 @@ const appSlice = createSlice({
       }
     },
     removeOtherTabs(state, action: PayloadAction<string>) {
-      state.tabs = state.tabs.filter(
-        (tab) => tab.key === action.payload || !tab.closable,
-      )
+      const seq = ++tabVisitSeq
+      state.tabs = state.tabs
+        .filter((tab) => tab.key === action.payload || !tab.closable)
+        .map((tab) => (tab.key === action.payload ? { ...tab, lastUsed: seq } : tab))
       state.activeTab = action.payload
     },
     removeTabsByPrefix(state, action: PayloadAction<string>) {
@@ -80,9 +106,14 @@ const appSlice = createSlice({
         const next = state.tabs[state.tabs.length - 1]
         state.activeTab = next?.key ?? '/dashboard'
       }
+      const active = state.tabs.find((tab) => tab.key === state.activeTab)
+      if (active) active.lastUsed = ++tabVisitSeq
     },
     setActiveTab(state, action: PayloadAction<string>) {
       state.activeTab = action.payload
+      const active = state.tabs.find((tab) => tab.key === action.payload)
+      if (active) active.lastUsed = ++tabVisitSeq
+      state.tabs = trimRecentTabs(state.tabs)
     },
   },
 })
