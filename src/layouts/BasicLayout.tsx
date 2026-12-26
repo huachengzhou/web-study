@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useMemo, useState } from 'react'
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import {
   App as AntdApp,
   Avatar,
@@ -41,6 +41,7 @@ import {
   addTab,
   removeOtherTabs,
   removeTab,
+  removeTabsByPrefix,
   setPrimaryColor,
   setSettingsOpen,
   setShowTabs,
@@ -81,9 +82,16 @@ export default function BasicLayout() {
 
   const notifications = useMemo(() => generateActivities(4), [])
 
-  // 路由变化时同步多标签页与文档标题
+  const prevPathRef = useRef(location.pathname)
+
+  // 路由变化时同步多标签页与文档标题；从文章详情返回列表时关闭 md 详情标签
   useEffect(() => {
     const path = location.pathname
+    const prevPath = prevPathRef.current
+    if (path === '/blog' && prevPath.startsWith('/blog/')) {
+      dispatch(removeTabsByPrefix('/blog/'))
+    }
+    prevPathRef.current = path
     dispatch(
       addTab({
         key: path,
@@ -286,7 +294,12 @@ export default function BasicLayout() {
                       onClose={(event) => {
                         event.preventDefault()
                         dispatch(removeTab(tab.key))
-                        if (tab.key === location.pathname) navigate('/dashboard')
+                        if (tab.key === location.pathname) {
+                          const backToList =
+                            tab.key.startsWith('/blog/') &&
+                            tabs.some((item) => item.key === '/blog')
+                          navigate(backToList ? '/blog' : '/dashboard')
+                        }
                       }}
                       onClick={() => navigate(tab.key)}
                     >

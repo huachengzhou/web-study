@@ -71,6 +71,16 @@ const appSlice = createSlice({
       )
       state.activeTab = action.payload
     },
+    removeTabsByPrefix(state, action: PayloadAction<string>) {
+      const before = state.tabs.length
+      state.tabs = state.tabs.filter(
+        (tab) => !tab.key.startsWith(action.payload) || !tab.closable,
+      )
+      if (state.tabs.length !== before && state.activeTab.startsWith(action.payload)) {
+        const next = state.tabs[state.tabs.length - 1]
+        state.activeTab = next?.key ?? '/dashboard'
+      }
+    },
     setActiveTab(state, action: PayloadAction<string>) {
       state.activeTab = action.payload
     },
@@ -88,6 +98,7 @@ export const {
   addTab,
   removeTab,
   removeOtherTabs,
+  removeTabsByPrefix,
   setActiveTab,
 } = appSlice.actions
 
