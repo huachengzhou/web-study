@@ -99,7 +99,7 @@ export default function BasicLayout() {
         closable: path !== '/dashboard',
       }),
     )
-    document.title = `${getRouteTitle(path)} · React Static`
+    document.title = `${getRouteTitle(path)} · 我的博客`
   }, [location.pathname, dispatch])
 
   useEffect(() => {
