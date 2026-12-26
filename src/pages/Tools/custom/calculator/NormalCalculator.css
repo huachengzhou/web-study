@@ -1,0 +1,145 @@
+.nc-calc {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  padding: 18px;
+  border: 1px solid #bdbdbd;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ececec 0%, #e0e0e0 48%, #d2d2d2 100%);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.nc-calc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(125deg, transparent 0%, transparent 42%, rgba(255, 255, 255, 0.28) 42.2%, rgba(255, 255, 255, 0.14) 100%);
+}
+
+.nc-display {
+  position: relative;
+  height: 92px;
+  margin-bottom: 16px;
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid #c9c9b6;
+  border-radius: 7px;
+  background: #ffffe8;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.nc-display-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 18px;
+  font-size: 12px;
+  color: #8c8c78;
+}
+
+.nc-memory-flag {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: #8d7052;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.nc-expression {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nc-display-value {
+  text-align: right;
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 400;
+  color: #333333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nc-display-value--error {
+  font-size: 28px;
+  color: #cf1322;
+}
+
+.nc-keys {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.nc-key {
+  height: 62px;
+  border: 1px solid #b3b3b3;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #fafafa 0%, #ececec 52%, #dcdcdc 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 1px 2px rgba(0, 0, 0, 0.12);
+  color: #4a4a4a;
+  font-size: 18px;
+  cursor: pointer;
+  transition: filter 0.12s ease, transform 0.06s ease;
+}
+
+.nc-key:hover {
+  filter: brightness(1.04);
+}
+
+.nc-key:active {
+  transform: translateY(1px);
+  filter: brightness(0.96);
+}
+
+.nc-key--num {
+  font-size: 20px;
+  color: #3a3a3a;
+}
+
+.nc-key--action {
+  border-color: #b15a19;
+  background: linear-gradient(180deg, #f39a48 0%, #e57b25 52%, #c95d0c 100%);
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+  font-size: 17px;
+}
+
+.nc-key--op {
+  border-color: #634a35;
+  background: linear-gradient(180deg, #8d7054 0%, #785b41 52%, #5b432e 100%);
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+  font-size: 21px;
+}
+
+.nc-key--eq {
+  border-color: #222222;
+  background: linear-gradient(180deg, #4e4e4e 0%, #343434 52%, #1c1c1c 100%);
+  color: #fff;
+  font-size: 22px;
+}
+
+@media (max-width: 520px) {
+  .nc-calc {
+    padding: 12px;
+  }
+
+  .nc-key {
+    height: 54px;
+    font-size: 16px;
+  }
+
+  .nc-display-value {
+    font-size: 34px;
+  }
+}

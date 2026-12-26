@@ -39,7 +39,7 @@ export interface ToolConfig {
   inputLabel?: string
   outputLabel?: string
   /** 自定义组件标识；存在时页面渲染专属组件而非通用工作台 */
-  custom?: 'radix' | 'loan' | 'timestamp' | 'useragent' | 'regex' | 'hash' | 'text-diff' | 'http-request' | 'http-get' | 'http-post'
+  custom?: 'radix' | 'loan' | 'timestamp' | 'useragent' | 'regex' | 'hash' | 'text-diff' | 'http-request' | 'http-get' | 'http-post' | 'calculator'
 }
 
 export type ToolGroup = '转换工具' | '代码工具' | '文本工具' | '计算工具' | '解析工具' | '接口调试'
@@ -440,6 +440,15 @@ console.log(greet("World"));`,
   },
 
   /* ========== 计算工具 ========== */
+  {
+    id: 'calculator',
+    title: '计算器',
+    group: '计算工具',
+    description: '普通计算器、Windows 10 风格高级计算器与函数计算器，三个独立实现。',
+    sample: '',
+    custom: 'calculator',
+    actions: [],
+  },
   {
     id: 'loan',
     title: '房贷与利息计算器',
