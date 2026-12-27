@@ -97,7 +97,7 @@ function SubListView({
       </Button>
       <div className="sc-sublist-head">
         <h3 className="sc-sublist-title">{sub.name}</h3>
-        <span className="sc-badge">{sub.count}</span>
+        <span className="sc-badge">{sub.tools.length}</span>
       </div>
       <p className="sc-sublist-cat">所属分类：{category.name}</p>
 
@@ -146,7 +146,7 @@ function CategoryHome({ onOpenSub }: { onOpenSub: (cat: SubjectCategory, sub: Su
             <div className="sc-cat-head">
               <span className="sc-cat-icon">{cat.icon}</span>
               <span className="sc-cat-name">{cat.name}</span>
-              <span className="sc-badge">{cat.count}</span>
+              <span className="sc-badge">{cat.sub.reduce((n, s) => n + s.tools.length, 0)}</span>
             </div>
             <div className="sc-cat-sub">
               {cat.sub.map((sub) => (
@@ -157,7 +157,7 @@ function CategoryHome({ onOpenSub }: { onOpenSub: (cat: SubjectCategory, sub: Su
                   onClick={() => onOpenSub(cat, sub)}
                 >
                   <span>{sub.name}</span>
-                  <span className="sc-sub-count">{sub.count}</span>
+                  <span className="sc-sub-count">{sub.tools.length}</span>
                 </button>
               ))}
             </div>
