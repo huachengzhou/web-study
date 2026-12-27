@@ -11,6 +11,8 @@ import HashTool from './custom/HashTool'
 import TextDiffTool from './custom/TextDiffTool'
 import HttpRequestTool from './custom/HttpRequestTool'
 import CalculatorTool from './custom/calculator/CalculatorTool'
+import FormulaLibrary from './custom/formula/FormulaLibrary'
+import SubjectCalc from './custom/subject/SubjectCalc'
 
 export default function Tools() {
   const { toolId } = useParams()
@@ -56,6 +58,10 @@ export default function Tools() {
       return <HttpRequestTool key={tool.id} tool={tool} variant="post" />
     case 'calculator':
       return <CalculatorTool key={tool.id} tool={tool} />
+    case 'formula-library':
+      return <FormulaLibrary key={tool.id} />
+    case 'subject-calc':
+      return <SubjectCalc key={tool.id} />
     default:
       return <ToolWorkbench key={tool.id} tool={tool} />
   }

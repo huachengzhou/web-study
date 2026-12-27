@@ -3,6 +3,7 @@ import './App.css';
 import MyRandomImage from "./pages/MyRandomImage";
 import {ProductCpn} from "./pages/ProductCpn";
 import StudyExample1 from "./pages/cpn/StudyExample1";
+import StudyExample2 from "./pages/cpn/StudyExample2";
 
 
 function App() {
@@ -13,14 +14,16 @@ function App() {
         <div className="App">
             <header className="App-header">
                 <img src={logo} className="App-logo" alt="logo"/>
-                <MyRandomImage></MyRandomImage>
-                <ProductCpn/>
-                <StudyExample1/>
-                <p>
-                    Edit <code>src/App.js</code> and save to reload.
-                </p>
 
-                <p>this is App</p>
+                {/*<MyRandomImage></MyRandomImage>*/}
+                {/*<ProductCpn/>*/}
+                {/*<StudyExample1/>*/}
+
+                {<StudyExample2/>}
+
+
+
+                <p>react study</p>
                 <a
                     className="App-link"
                     href="https://reactjs.org"

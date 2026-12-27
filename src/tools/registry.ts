@@ -39,7 +39,7 @@ export interface ToolConfig {
   inputLabel?: string
   outputLabel?: string
   /** 自定义组件标识；存在时页面渲染专属组件而非通用工作台 */
-  custom?: 'radix' | 'loan' | 'timestamp' | 'useragent' | 'regex' | 'hash' | 'text-diff' | 'http-request' | 'http-get' | 'http-post' | 'calculator'
+  custom?: 'radix' | 'loan' | 'timestamp' | 'useragent' | 'regex' | 'hash' | 'text-diff' | 'http-request' | 'http-get' | 'http-post' | 'calculator' | 'formula-library' | 'subject-calc'
 }
 
 export type ToolGroup = '转换工具' | '代码工具' | '文本工具' | '计算工具' | '解析工具' | '接口调试'
@@ -55,7 +55,7 @@ export const toolGroups: ToolGroupConfig[] = [
   { name: '转换工具', key: 'convert-tools', icon: createElement(SwapOutlined), description: '命名、编码、数字与数据格式互转' },
   { name: '代码工具', key: 'code-tools', icon: createElement(CodeOutlined), description: 'JS / CSS / SQL / XML 美化与压缩' },
   { name: '文本工具', key: 'text-tools', icon: createElement(FileTextOutlined), description: '去重、清理、提取与批量处理' },
-  { name: '计算工具', key: 'calc-tools', icon: createElement(CalculatorOutlined), description: '贷款、时间、Hash 等计算' },
+  { name: '计算工具', key: 'calc-tools', icon: createElement(CalculatorOutlined), description: '计算器、公式大全、学科计算、贷款、时间、Hash 等' },
   { name: '解析工具', key: 'parse-tools', icon: createElement(ExperimentOutlined), description: '正则与 UserAgent 解析' },
   { name: '接口调试', key: 'api-tools', icon: createElement(ApiOutlined), description: 'HTTP 请求调试与接口测试' },
 ]
@@ -474,6 +474,24 @@ console.log(greet("World"));`,
     description: '基于浏览器 Web Crypto 计算文本的 SHA-256 / SHA-1 摘要。',
     sample: 'hello world',
     custom: 'hash',
+    actions: [],
+  },
+  {
+    id: 'formula-library',
+    title: '公式大全',
+    group: '计算工具',
+    description: '按数学分支整理的常用公式速查手册，支持搜索、分类、收藏、复制 LaTeX 与代入数值即时计算。',
+    sample: '',
+    custom: 'formula-library',
+    actions: [],
+  },
+  {
+    id: 'subject-calc',
+    title: '学科计算',
+    group: '计算工具',
+    description: '模拟 osgeo.cn 计算分类目录：换算、工程、IT、物理化学、数学与生活六大类常用在线计算器。',
+    sample: '',
+    custom: 'subject-calc',
     actions: [],
   },
 
