@@ -45,9 +45,8 @@ function formatNum(n: number): string {
 function FormulaCard({
   item,
   category,
-  favorited,
-  onToggleFav,
-}: {
+  favorited
+                     }: {
   item: FormulaItem
   category: string
   favorited: boolean
@@ -85,15 +84,6 @@ function FormulaCard({
           <span className="fl-card-cat">{category}</span>
         </div>
         <div className="fl-card-actions">
-          <Tooltip title={favorited ? '取消收藏' : '收藏'}>
-            <Button
-              type="text"
-              size="small"
-              className="fl-icon-btn"
-              icon={favorited ? <StarFilled style={{ color: '#faad14' }} /> : <StarOutlined />}
-              onClick={onToggleFav}
-            />
-          </Tooltip>
           <Tooltip title="复制 LaTeX">
             <Button
               type="text"
@@ -155,7 +145,7 @@ function FormulaCard({
 export default function FormulaLibrary() {
   const [search, setSearch] = useState('')
   const [activeCat, setActiveCat] = useState('全部')
-  const [favOnly, setFavOnly] = useState(false)
+  const [favOnly] = useState(false)
   const [favorites, setFavorites] = useState<string[]>(loadFavorites)
 
   const toggleFav = (id: string) => {
@@ -237,14 +227,6 @@ export default function FormulaLibrary() {
               </button>
             )
           })}
-          <button
-            type="button"
-            className={`fl-cat${favOnly ? ' is-active' : ''}`}
-            onClick={() => setFavOnly((v) => !v)}
-          >
-            <StarFilled style={{ color: favOnly ? '#fff' : '#faad14' }} /> 只看收藏
-            <span className="fl-cat-count">{favorites.length}</span>
-          </button>
         </div>
       </div>
 

@@ -137,7 +137,7 @@ function CategoryHome({ onOpenSub }: { onOpenSub: (cat: SubjectCategory, sub: Su
       <div className="sc-hero">
         <h2 className="sc-title">学科计算</h2>
         <p className="sc-sub">
-          模拟 osgeo.cn 计算分类目录，按学科整理常用在线计算器：换算、工程、IT、物理化学、数学与生活六大类。
+          计算分类目录，按学科整理常用在线计算器：换算、工程、IT、物理化学、数学与生活六大类。
         </p>
       </div>
       <div className="sc-cat-grid">
