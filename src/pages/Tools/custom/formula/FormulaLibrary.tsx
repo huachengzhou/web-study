@@ -4,8 +4,6 @@ import {
   CopyOutlined,
   PrinterOutlined,
   SearchOutlined,
-  StarFilled,
-  StarOutlined,
 } from '@ant-design/icons'
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
@@ -44,12 +42,9 @@ function formatNum(n: number): string {
 
 function FormulaCard({
   item,
-  category,
-  favorited
-                     }: {
+  category }: {
   item: FormulaItem
   category: string
-  favorited: boolean
   onToggleFav: () => void
 }) {
   const [copied, setCopied] = useState(false)
@@ -249,7 +244,6 @@ export default function FormulaLibrary() {
                   key={item.id}
                   item={item}
                   category={item.category}
-                  favorited={favorites.includes(item.id)}
                   onToggleFav={() => toggleFav(item.id)}
                 />
               ))}
