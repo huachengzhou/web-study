@@ -273,3 +273,21 @@ export function generateCSharp(text: string, options: CSharpOptions): string {
 
   return [rootLines.join('\n'), ...nestedClasses].join('\n\n')
 }
+
+/** 将 JSON 压缩为单行紧凑字符串参数（去除所有空白与换行，可直接作为 URL/请求参数） */
+export function compressToParam(text: string, encode = false): string {
+  const compact = JSON.stringify(JSON.parse(text))
+  return encode ? encodeURIComponent(compact) : compact
+}
+
+/** 将压缩字符串参数还原为格式化 JSON（自动尝试 URL 解码） */
+export function paramToJson(text: string, indent: number | string = 2): string {
+  let raw = text.trim()
+  try {
+    raw = decodeURIComponent(raw)
+  } catch {
+    // 不是 URL 编码，保留原样
+  }
+  const parsed = JSON.parse(raw)
+  return formatJson(JSON.stringify(parsed), indent)
+}

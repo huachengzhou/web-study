@@ -32,6 +32,7 @@ export default function App() {
             <Route path="table" element={<pages.table />} />
             <Route path="form" element={<pages.form />} />
             <Route path="json/format" element={<pages.jsonFormat />} />
+            <Route path="json/compress" element={<pages.jsonCompress />} />
             <Route path="json/escape" element={<pages.jsonEscape />} />
             <Route path="json/url" element={<pages.jsonUrl />} />
             <Route path="json/entity" element={<pages.jsonEntity />} />
