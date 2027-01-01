@@ -3,7 +3,9 @@ import './App.css';
 import MyRandomImage from "./pages/MyRandomImage";
 import {ProductCpn} from "./pages/ProductCpn";
 import StudyExample1 from "./pages/cpn/StudyExample1";
-import StudyExample2 from "./pages/cpn/StudyExample2";
+import StudyExample2 from "./pages/cpn/useState/StudyExample2";
+import StudyExample2A from "./pages/cpn/useState/StudyExample2A";
+import StudyExample2AB from "./pages/cpn/useState/StudyExample2AB";
 
 
 function App() {
@@ -19,7 +21,9 @@ function App() {
                 {/*<ProductCpn/>*/}
                 {/*<StudyExample1/>*/}
 
-                {<StudyExample2/>}
+                {/*{<StudyExample2/>}*/}
+                {/*{<StudyExample2A/>}*/}
+                {/*{<StudyExample2AB/>}*/}
 
 
 
