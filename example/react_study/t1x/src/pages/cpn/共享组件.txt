@@ -1,1 +1,30 @@
 https://zh-hans.react.dev/learn/sharing-state-between-components#step-1-remove-state-from-the-child-components
+
+在 WebStorm 里快速生成 React 组件，最常用的就是输入 rcc（类组件）或 rfc（函数组件）后按 Tab 键‌，模板会自动展开。‌‌
+
+⚡ 组件生成快捷键
+‌rcc + Tab‌：生成带 constructor 和 render 的类组件，含 export default。
+‌rfc + Tab‌：生成函数组件模板。
+‌rccp + Tab‌：类组件 + PropTypes。
+‌rcfc + Tab‌：类组件 + PropTypes + 全部生命周期方法。
+‌rcjc + Tab‌：类组件声明，不含 export。
+‌rpc + Tab‌：纯组件类（PureComponent）+ PropTypes。
+‌rsc / rscp + Tab‌：无状态函数组件，rscp 带 PropTypes。
+‌rsf / rsfp + Tab‌：命名函数形式的无状态组件，rsfp 带 PropTypes。
+‌rsi + Tab‌：隐式返回的无状态组件。
+‌rwwd + Tab‌：带 constructor、空 state、PropTypes 和 export 的类组件，无 import。
+‌rdp + Tab‌：快速生成 defaultProps。
+‌rrc / rrdc + Tab‌：连接 Redux 的组件，rrdc 通过 dispatch 连接。‌‌
+有资料提示 con 或 rfc 这类缩写依赖 Emmet，在 JSX 中解析有时不稳定，可能括号错位或属性丢失，生成后建议检查一遍。‌‌
+
+🧭 组件相关导航与操作
+‌跳转定义‌：光标停在组件名上，按 Ctrl + B 或 Ctrl + 鼠标点击。
+‌查看定义‌：Ctrl + Shift + I，快速预览组件实现。
+‌快速文档‌：Ctrl + Q，看组件注释文档。
+‌重命名‌：Shift + F6，自动更新所有 import 和 JSX 引用。
+‌查看所有可用模板‌：Ctrl + J，弹出 Live Templates 列表，输入缩写可筛选。
+‌展开实时模板‌：输入缩写后按 Tab 展开，可反复按 Tab 在模板变量占位符间跳转。‌‌
+若 Ctrl + B 跳转失败，检查 node_modules 是否被 IDE 标记为 Excluded，取消排除并重启 WebStorm 重建索引。‌‌
+
+🛠️ 自定义模板
+内置模板不满足需求时，可自定义：File → Settings → Editor → Live Templates，在 React 或 React hooks 节点下添加自己的缩写模板
