@@ -6,6 +6,8 @@ import StudyExample1 from "./pages/cpn/StudyExample1";
 import StudyExample2 from "./pages/cpn/useState/StudyExample2";
 import StudyExample2A from "./pages/cpn/useState/StudyExample2A";
 import StudyExample2AB from "./pages/cpn/useState/StudyExample2AB";
+import EffectA from "./pages/cpn/useEffect/EffectA";
+import EffectB from "./pages/cpn/useEffect/EffectB";
 
 
 function App() {
@@ -24,6 +26,10 @@ function App() {
                 {/*{<StudyExample2/>}*/}
                 {/*{<StudyExample2A/>}*/}
                 {/*{<StudyExample2AB/>}*/}
+
+
+                <EffectA/>
+                <EffectB/>
 
 
 
